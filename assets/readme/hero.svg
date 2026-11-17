@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Quantum AI Hub</title>
+  <desc id="desc">A curated, searchable index of quantum machine learning research — papers, architectures, hardware, and theory from 2009 to 2026.</desc>
+
+  <defs>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a4a6b"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" rx="26" fill="#060818"/>
+  <rect x="1" y="1" width="1198" height="378" rx="25" fill="none" stroke="#243050" stroke-width="1"/>
+
+  <g id="title-block" transform="translate(64 78)">
+    <text x="0" y="0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" letter-spacing="4" fill="#22d3ee">QUANTUM ML · RESEARCH TRACKER</text>
+
+    <text x="-3" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="62" font-weight="700" fill="#f4f6fb">Quantum AI Hub</text>
+
+    <text x="0" y="116" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="19" fill="#8b9ab5">A curated, searchable index of quantum machine learning —</text>
+    <text x="0" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="19" fill="#8b9ab5">papers, architectures, hardware, and theory.</text>
+
+    <g transform="translate(0 196)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#7c5cfc">
+      <text x="0" y="0">25+ papers</text>
+      <text x="118" y="0" fill="#3a4a6b">·</text>
+      <text x="136" y="0">6 deep-dive analyses</text>
+      <text x="330" y="0" fill="#3a4a6b">·</text>
+      <text x="348" y="0">2009 → 2026</text>
+      <text x="470" y="0" fill="#3a4a6b">·</text>
+      <text x="488" y="0">MathJax</text>
+    </g>
+  </g>
+
+  <g id="project-proof" transform="translate(710 66)">
+    <!-- three qubit wires -->
+    <line x1="0" y1="40" x2="426" y2="40" stroke="url(#wire)" stroke-width="1.5"/>
+    <line x1="0" y1="104" x2="426" y2="104" stroke="url(#wire)" stroke-width="1.5"/>
+    <line x1="0" y1="168" x2="426" y2="168" stroke="url(#wire)" stroke-width="1.5"/>
+
+    <text x="-2" y="45" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#8b9ab5">|0⟩</text>
+    <text x="-2" y="109" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#8b9ab5">|0⟩</text>
+    <text x="-2" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#8b9ab5">|0⟩</text>
+
+    <!-- H gate, wire 1 -->
+    <rect x="48" y="22" width="36" height="36" rx="7" fill="#060818" stroke="#7c5cfc" stroke-width="1.5"/>
+    <text x="66" y="46" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="600" fill="#a78bfa">H</text>
+
+    <!-- Rz gate, wire 2 -->
+    <rect x="120" y="86" width="48" height="36" rx="7" fill="#060818" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="144" y="110" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600" fill="#22d3ee">Rz(θ)</text>
+
+    <!-- CNOT wire1 -> wire3 -->
+    <line x1="226" y1="40" x2="226" y2="168" stroke="#a78bfa" stroke-width="1.5"/>
+    <circle cx="226" cy="40" r="6" fill="#a78bfa"/>
+    <circle cx="226" cy="168" r="11" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+    <line x1="226" y1="157" x2="226" y2="179" stroke="#a78bfa" stroke-width="1.5"/>
+    <line x1="215" y1="168" x2="237" y2="168" stroke="#a78bfa" stroke-width="1.5"/>
+
+    <!-- U gate, wire 2 -->
+    <rect x="272" y="86" width="42" height="36" rx="7" fill="#060818" stroke="#7c5cfc" stroke-width="1.5"/>
+    <text x="293" y="110" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600" fill="#a78bfa">U(φ)</text>
+
+    <!-- measurement, wire 1 -->
+    <rect x="350" y="22" width="46" height="36" rx="7" fill="#060818" stroke="#4ade80" stroke-width="1.5"/>
+    <path d="M 361 50 A 12 12 0 0 1 385 50" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+    <line x1="373" y1="50" x2="382" y2="36" stroke="#4ade80" stroke-width="1.5"/>
+
+    <!-- timeline under the circuit -->
+    <line x1="0" y1="228" x2="426" y2="228" stroke="#243050" stroke-width="1.5"/>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8b9ab5">
+      <circle cx="20" cy="228" r="4" fill="#7c5cfc"/>
+      <text x="20" y="252" text-anchor="middle">2009</text>
+      <text x="20" y="212" text-anchor="middle" fill="#5a6a8a">HHL</text>
+
+      <circle cx="150" cy="228" r="4" fill="#7c5cfc"/>
+      <text x="150" y="252" text-anchor="middle">2019</text>
+      <text x="150" y="212" text-anchor="middle" fill="#5a6a8a">QSVT</text>
+
+      <circle cx="280" cy="228" r="4" fill="#22d3ee"/>
+      <text x="280" y="252" text-anchor="middle">2024</text>
+      <text x="280" y="212" text-anchor="middle" fill="#5a6a8a">QViT · Willow</text>
+
+      <circle cx="406" cy="228" r="4" fill="#4ade80"/>
+      <text x="406" y="252" text-anchor="middle">2026</text>
+      <text x="406" y="212" text-anchor="middle" fill="#5a6a8a">FTQML</text>
+    </g>
+  </g>
+</svg>

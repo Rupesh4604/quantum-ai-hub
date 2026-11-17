@@ -1,121 +1,67 @@
-# Quantum AI Hub
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%"
+       alt="Quantum AI Hub — a curated, searchable index of quantum machine learning research: papers, architectures, hardware, and theory from 2009 to 2026.">
+</p>
 
-> A curated, living index of papers, architectures, and advances at the intersection of **Quantum Computing**, **Deep Learning**, **LLMs**, and **Vision** — covering both **fully quantum networks** and **hybrid quantum-classical models**.
+<p align="center">
+  <a href="https://quantum.rupeshmediboyina.dev/"><b>Open the live site →</b></a>
+  &nbsp;·&nbsp; press <code>/</code> to search every paper
+  &nbsp;·&nbsp;
+  <a href="https://quantum.rupeshmediboyina.dev/"><img src="https://img.shields.io/badge/GitHub%20Pages-live-4ade80" alt="GitHub Pages live"></a>
+</p>
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen)](https://quantum.rupeshmediboyina.dev/)
+Quantum AI Hub is a living index of research at the intersection of **quantum computing** and **machine learning** — quantum NLP and LLMs, quantum vision, generative models, foundational algorithms, trainability theory, and the hardware that runs them. Every entry links to arXiv or an official source; the most important papers get full analysis pages with derivations rendered by MathJax.
 
----
+<img src="./assets/readme/section-covered.svg" width="100%" alt="Section 01 — What's covered">
 
-## 🔬 What's Covered
+| Domain | Examples |
+| --- | --- |
+| **Quantum NLP / LLMs** | Quixer, HyQuT, QTHA, DisCoCat, lambeq, Quantum-PEFT |
+| **Quantum Vision** | QViT (Cherrat 2024), QCNN, QMAE, Quanvolutional Networks |
+| **Quantum Generative Models** | QuDDPM, MSQuDDPM, Quantum Boltzmann Machines |
+| **Quantum Algorithms** | HHL, QSVT, ADAPT-VQE, TETRIS-ADAPT, Quantum MCMC |
+| **Theory** | Barren Plateaus (DLA), Dequantization, Concentration |
+| **Hardware** | Google Willow, Quantinuum Helios, IBM Heron, D-Wave Advantage2 |
 
-| Domain                        | Examples                                                       |
-| ----------------------------- | -------------------------------------------------------------- |
-| **Quantum NLP / LLMs**        | Quixer, HyQuT, QTHA, DisCoCat, lambeq, Quantum-PEFT            |
-| **Quantum Vision**            | QViT (Cherrat 2024), QCNN, QMAE, Quanvolutional Networks       |
-| **Quantum Generative Models** | QuDDPM, MSQuDDPM, Quantum Boltzmann Machines                   |
-| **Quantum Algorithms**        | HHL, QSVT, ADAPT-VQE, TETRIS-ADAPT, Quantum MCMC               |
-| **Theory**                    | Barren Plateaus (DLA), Dequantization, Concentration           |
-| **Hardware**                  | Google Willow, Quantinuum Helios, IBM Heron, D-Wave Advantage2 |
+The main page also tracks **hardware milestones** (superconducting, trapped-ion, annealing, photonic) and a **conference & venue table** — QIP, NeurIPS, ICML, APS March, IEEE QCE, PRX Quantum — with typical submission windows.
 
----
+<img src="./assets/readme/section-analyses.svg" width="100%" alt="Section 02 — Deep-dive analyses">
 
-## 📁 Site Structure
+Six papers get dedicated pages with full mathematical derivations, ASCII architecture diagrams, complexity analysis, and honest limitations:
+
+- [**Quantum Vision Transformers**](https://quantum.rupeshmediboyina.dev/papers/qvit-cherrat-2024.html) — RBS-gate orthogonal layers replacing classical linear layers (Cherrat et al. 2024)
+- [**Barren Plateaus via Dynamical Lie Algebras**](https://quantum.rupeshmediboyina.dev/papers/barren-plateaus-dla.html) — why generic circuits become untrainable (Ragone/Larocca 2024; Cerezo 2025)
+- [**Hybrid Quantum Transformers**](https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html) — Quixer, HyQuT, QTHA: three routes to quantum attention
+- [**Quantum Diffusion Models**](https://quantum.rupeshmediboyina.dev/papers/quddpm.html) — QuDDPM and MSQuDDPM: decoherence as a noise schedule
+- [**HHL & QSVT**](https://quantum.rupeshmediboyina.dev/papers/hhl-qsvt.html) — quantum linear algebra from 2009 to the unifying framework
+- [**DisCoCat & lambeq**](https://quantum.rupeshmediboyina.dev/papers/discocat-lambeq.html) — compositional quantum NLP: grammar → string diagram → circuit
+
+<img src="./assets/readme/section-run.svg" width="100%" alt="Section 03 — Run and contribute">
+
+Plain HTML + CSS + JS — no build step, no framework. Clone and serve:
+
+```bash
+git clone https://github.com/Rupesh4604/quantum-ai-hub.git
+cd quantum-ai-hub
+python3 -m http.server 8000   # open http://localhost:8000
+```
 
 ```
 quantum-ai-hub/
-├── index.html                      ← Main page: timeline, hardware, conferences
-├── papers/
-│   ├── qvit-cherrat-2024.html      ← Quantum Vision Transformers (RBS gates)
-│   ├── barren-plateaus-dla.html    ← Barren Plateaus via DLA (Ragone/Cerezo)
-│   ├── hybrid-transformers.html    ← Quixer, HyQuT, QTHA
-│   ├── quddpm.html                 ← Quantum Diffusion (QuDDPM, MSQuDDPM)
-│   ├── hhl-qsvt.html               ← HHL & QSVT: Quantum Linear Algebra
-│   └── discocat-lambeq.html        ← DisCoCat & lambeq: Compositional Quantum NLP
+├── index.html          ← timeline, hardware, conferences, search
+├── papers/             ← six deep-dive analysis pages
 ├── assets/
-│   ├── css/style.css               ← Shared dark-theme stylesheet
-│   └── js/main.js                  ← Search, filtering, animations
-└── .github/workflows/pages.yml     ← Auto-deploy to GitHub Pages
+│   ├── css/style.css   ← shared dark-theme stylesheet
+│   └── js/main.js      ← search, filtering, animations
+└── .github/workflows/  ← auto-deploy to GitHub Pages
 ```
 
----
+Equations render in-browser via **MathJax 3**; search is client-side (`/` or `Ctrl+K`); tags filter the timeline by domain.
 
-## 📐 Features
-
-- **MathJax 3** — LaTeX equations rendered in-browser (no server needed)
-- **Full-text search** — Press `/` or `Ctrl+K` to search all papers
-- **Tag filtering** — Filter by NLP, Vision, Theory, Hardware, etc.
-- **Dark academic theme** — Quantum-inspired purple/cyan color scheme
-- **Architecture diagrams** — ASCII/text circuit diagrams for all major architectures
-- **Hardware section** — Google Willow, Quantinuum Helios, IBM Heron, D-Wave
-- **Conference table** — QIP, NeurIPS, ICML, APS March, IEEE QCE, etc.
+**Suggest a paper:** open an issue with the arXiv link and one line on why it matters, or send a PR adding it to the timeline in `index.html`.
 
 ---
 
-## 📖 Paper Sub-pages (with equations & diagrams)
+**Maintained by Rupesh Kumar Yadav M** · IIT Bombay · [24m0319@iitb.ac.in](mailto:24m0319@iitb.ac.in) · [rupesh32003@gmail.com](mailto:rupesh32003@gmail.com)
 
-Each paper page includes:
-
-- Full mathematical derivations (LaTeX via MathJax)
-- Architecture diagrams (ASCII format, renders in all browsers)
-- Complexity analysis
-- Open bottlenecks and research frontiers
-- Cross-links to related papers
-
----
-
-## 🔧 Adding New Papers
-
-To add a paper, edit `assets/js/main.js`:
-
-```javascript
-{ year: 2026, title: "Your Paper Title", authors: "Author et al.",
-  tags: ["hybrid", "vision"], url: "https://arxiv.org/abs/XXXX.XXXXX",
-  page: "papers/your-paper.html" }
-```
-
-Then add the entry to `index.html` in the appropriate year group.
-
----
-
-## 📚 Key Topics & Papers
-
-### Quantum NLP & LLMs
-
-- **DisCoCat** (Coecke et al. 2010) — Categorical compositional semantics
-- **lambeq** (Kartsaklis et al. 2021) — Python library for Quantum NLP
-- **Quixer** (2024) — Full quantum self-attention via QRAM
-- **HyQuT** (2024) — Hybrid quantum transformer (quantum V)
-- **QTHA** (2024) — Token-level hybrid attention
-- **Quantum-PEFT** (2025) — LoRA-style quantum fine-tuning
-
-### Quantum Vision
-
-- **QCNN** (Cong, Choi, Lukin 2019) — Quantum convolutional networks
-- **QViT** (Cherrat et al. 2024) — RBS-gate ViT with orthogonal layers
-- **QMAE** (2025) — Quantum masked autoencoders for SSL
-
-### Quantum Generative Models
-
-- **QuDDPM** (2024) — Quantum score network replaces U-Net
-- **MSQuDDPM** (2024) — Multi-scale extension
-- **Quantum Boltzmann Machines** — Gibbs sampling via quantum MCMC
-
-### Foundational Algorithms
-
-- **HHL** (2009) — Exponential speedup for linear systems
-- **QSVT** (2019) — Unified quantum algorithm framework
-- **Quantum MCMC** (Layden et al. Nature 2023)
-
-### Theory & Bottlenecks
-
-- **Barren Plateaus** (Ragone-Larocca 2024; Cerezo 2025) — DLA dimension theory
-- **Dequantization** (Tang 2019) — Classical algorithms matching QML claims
-- **Kernel concentration** (Thanasilp et al. 2023)
-
----
-
-## 🏛️ Maintained By
-
-**Rupesh** | IIT Bombay | 24m0319@iitb.ac.in, rupesh32003@gamil.com
-
-Last updated: May 2026
+*Papers linked to arXiv / official sources. For research tracking only. Last updated May 2026.*
