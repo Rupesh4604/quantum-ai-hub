@@ -1,7 +1,7 @@
 title: "Quantum AI Hub"
 description: "Curated tracker of Quantum ML, Quantum NLP, Quantum Vision, and Hybrid Quantum-Classical research"
-baseurl: "/quantum-ai-hub"
-url: "https://rupesh-iitb.github.io"
+baseurl: ""
+url: "https://quantum.rupeshmediboyina.dev"
 
 author:
   name: Rupesh

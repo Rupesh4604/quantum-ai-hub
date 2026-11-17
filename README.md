@@ -2,7 +2,7 @@
 
 > A curated, living index of papers, architectures, and advances at the intersection of **Quantum Computing**, **Deep Learning**, **LLMs**, and **Vision** — covering both **fully quantum networks** and **hybrid quantum-classical models**.
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen)](https://rupesh-iitb.github.io/quantum-ai-hub)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen)](https://quantum.rupeshmediboyina.dev/)
 
 ---
 
