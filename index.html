@@ -6,7 +6,7 @@
     <title>Quantum AI Hub — Papers, Models & Advances</title>
     <meta
       name="description"
-      content="Curated tracker of Quantum ML, Quantum NLP, Quantum Vision, and Hybrid Quantum-Classical research — 20+ papers with deep-dive analyses, hardware milestones, and conference deadlines."
+      content="Curated tracker of Quantum ML, Quantum NLP, Quantum Vision, and Hybrid Quantum-Classical research — 60+ papers with in-depth explainers, hardware milestones, and conference deadlines."
     />
     <meta
       name="keywords"
@@ -108,7 +108,7 @@
       }
       .filter-btn:hover,
       .filter-btn.active {
-        background: var(--primary);
+        background: #6d4cf2;
         color: #fff;
         border-color: var(--primary);
       }
@@ -220,12 +220,17 @@
         <!-- Section anchors -->
         <div class="nav-sections">
           <a href="index.html" class="active">Papers</a>
+          <a href="papers/index.html">Explainers</a>
           <a href="#hardware">Hardware</a>
           <a href="#conferences">Conferences</a>
         </div>
 
         <!-- Paper sub-page links -->
         <div class="nav-papers">
+          <a href="papers/foundations.html">Foundations</a>
+          <span class="nav-sep">·</span>
+          <a href="papers/jepa-dino-mamba.html">JEPA / Mamba</a>
+          <span class="nav-sep">·</span>
           <a href="papers/qvit-cherrat-2024.html">QViT</a>
           <span class="nav-sep">·</span>
           <a href="papers/barren-plateaus-dla.html">Barren Plateaus</a>
@@ -233,10 +238,6 @@
           <a href="papers/hybrid-transformers.html">Transformers</a>
           <span class="nav-sep">·</span>
           <a href="papers/quddpm.html">Diffusion</a>
-          <span class="nav-sep">·</span>
-          <a href="papers/hhl-qsvt.html">HHL / QSVT</a>
-          <span class="nav-sep">·</span>
-          <a href="papers/discocat-lambeq.html">DisCoCat</a>
         </div>
 
         <!-- Search -->
@@ -253,7 +254,7 @@
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input type="text" placeholder="Search papers…" readonly />
+          <input type="text" placeholder="Search…" readonly />
           <span class="nav-kbd">/</span>
         </div>
       </div>
@@ -303,19 +304,19 @@
         </div>
         <div class="hero-stats fade-up fade-up-d3">
           <div class="stat">
-            <span class="stat-num">20+</span
+            <span class="stat-num">60+</span
             ><span class="stat-label">Key Papers</span>
           </div>
           <div class="stat">
-            <span class="stat-num">8</span
+            <span class="stat-num">10</span
             ><span class="stat-label">Topics Covered</span>
           </div>
           <div class="stat">
-            <span class="stat-num">2019–26</span
+            <span class="stat-num">2009–26</span
             ><span class="stat-label">Time Span</span>
           </div>
           <div class="stat">
-            <span class="stat-num">5+</span
+            <span class="stat-num">6</span
             ><span class="stat-label">HW Platforms</span>
           </div>
         </div>
@@ -331,10 +332,85 @@
           <div class="section-line"></div>
         </div>
         <p class="text-muted" style="margin-bottom: 1.5rem">
-          Most recent results and breakthrough papers - click any card to read
-          the full analysis with equations and architecture diagrams.
+          Six selected explainers. Each explains the method with equations and
+          diagrams, and says what the evidence does and does not show.
         </p>
         <div class="latest-grid">
+          <a
+            class="latest-card"
+            href="papers/foundations.html"
+            style="display: block; text-decoration: none; color: inherit"
+          >
+            <div class="paper-meta">
+              <span class="paper-year">2016–25</span>
+              <span class="tag tag-core">Foundations</span>
+              <span class="tag tag-hybrid">Hybrid Q-C</span>
+            </div>
+            <div class="paper-title">
+              Foundations of Hybrid Quantum Deep Learning <span class="new-badge">START HERE</span>
+            </div>
+            <div class="paper-authors">Core ideas, key papers and runnable code</div>
+            <p
+              style="
+                font-size: 0.84rem;
+                color: var(--muted);
+                margin-top: 0.4rem;
+              "
+            >
+              How data gets into a circuit, what it can learn, how it is
+              trained, and which limits matter, with a small PennyLane and
+              PyTorch model to try.
+            </p>
+            <div
+              style="
+                margin-top: 0.8rem;
+                font-size: 0.78rem;
+                color: var(--primary-l);
+                font-family: monospace;
+              "
+            >
+              Read explainer → building blocks + code
+            </div>
+          </a>
+
+          <a
+            class="latest-card"
+            href="papers/jepa-dino-mamba.html"
+            style="display: block; text-decoration: none; color: inherit"
+          >
+            <div class="paper-meta">
+              <span class="paper-year">2026</span>
+              <span class="tag tag-vision">Vision</span>
+              <span class="tag tag-eo">Earth Obs.</span>
+              <span class="tag tag-hybrid">Hybrid Q-C</span>
+            </div>
+            <div class="paper-title">
+              Quantum Circuits Meet JEPA, DINO and Mamba <span class="new-badge">NEW</span>
+            </div>
+            <div class="paper-authors">Ten hybrid models from 2026, compared</div>
+            <p
+              style="
+                font-size: 0.84rem;
+                color: var(--muted);
+                margin-top: 0.4rem;
+              "
+            >
+              Where recent papers put a circuit inside modern vision models,
+              many for satellite images, and whether each was tested against a
+              fair classical replacement.
+            </p>
+            <div
+              style="
+                margin-top: 0.8rem;
+                font-size: 0.78rem;
+                color: var(--primary-l);
+                font-family: monospace;
+              "
+            >
+              Read explainer → placement + evidence
+            </div>
+          </a>
+
           <a
             class="latest-card"
             href="papers/qvit-cherrat-2024.html"
@@ -368,7 +444,79 @@
                 font-family: monospace;
               "
             >
-              Read analysis → equations + architecture
+              Read explainer → equations + architecture
+            </div>
+          </a>
+
+          <a
+            class="latest-card"
+            href="papers/hybrid-transformers.html"
+            style="display: block; text-decoration: none; color: inherit"
+          >
+            <div class="paper-meta">
+              <span class="paper-year">2024</span>
+              <span class="tag tag-nlp">NLP/LLM</span>
+              <span class="tag tag-hybrid">Hybrid Q-C</span>
+            </div>
+            <div class="paper-title">
+              Quixer · HyQuT · QTHA <span class="new-badge">KEY</span>
+            </div>
+            <div class="paper-authors">Khatri et al.; Kong et al.; Kong, Li, Chen et al.</div>
+            <p
+              style="
+                font-size: 0.84rem;
+                color: var(--muted);
+                margin-top: 0.4rem;
+              "
+            >
+              Three ways to put circuits into language models: quantum token
+              mixing, a hybrid query projection, and quantum-tensor fine-tuning
+              adapters.
+            </p>
+            <div
+              style="
+                margin-top: 0.8rem;
+                font-size: 0.78rem;
+                color: var(--primary-l);
+                font-family: monospace;
+              "
+            >
+              Read explainer → architectures + circuits
+            </div>
+          </a>
+
+          <a
+            class="latest-card"
+            href="papers/quddpm.html"
+            style="display: block; text-decoration: none; color: inherit"
+          >
+            <div class="paper-meta">
+              <span class="paper-year">2024</span>
+              <span class="tag tag-gen">Generative</span>
+              <span class="tag tag-hybrid">Hybrid Q-C</span>
+            </div>
+            <div class="paper-title">QuDDPM · MSQuDDPM</div>
+            <div class="paper-authors">Zhang et al.; Kwun et al.</div>
+            <p
+              style="
+                font-size: 0.84rem;
+                color: var(--muted);
+                margin-top: 0.4rem;
+              "
+            >
+              Diffusion models for quantum states: scrambling circuits add
+              noise, trained circuits with measurement remove it. MSQuDDPM
+              extends this to mixed states.
+            </p>
+            <div
+              style="
+                margin-top: 0.8rem;
+                font-size: 0.78rem;
+                color: var(--primary-l);
+                font-family: monospace;
+              "
+            >
+              Read explainer → forward/reverse process
             </div>
           </a>
 
@@ -407,152 +555,12 @@
                 font-family: monospace;
               "
             >
-              Read analysis → DLA theory + mitigation
+              Read explainer → DLA theory + mitigation
             </div>
           </a>
-
-          <a
-            class="latest-card"
-            href="papers/hybrid-transformers.html"
-            style="display: block; text-decoration: none; color: inherit"
-          >
-            <div class="paper-meta">
-              <span class="paper-year">2024</span>
-              <span class="tag tag-nlp">NLP/LLM</span>
-              <span class="tag tag-hybrid">Hybrid Q-C</span>
-            </div>
-            <div class="paper-title">
-              Quixer · HyQuT · QTHA <span class="new-badge">KEY</span>
-            </div>
-            <div class="paper-authors">Khatri et al.; Kong et al.; Kong, Li, Chen et al.</div>
-            <p
-              style="
-                font-size: 0.84rem;
-                color: var(--muted);
-                margin-top: 0.4rem;
-              "
-            >
-              Three ways to put circuits into language models: quantum token
-              mixing, a hybrid query projection, and quantum-tensor fine-tuning
-              adapters.
-            </p>
-            <div
-              style="
-                margin-top: 0.8rem;
-                font-size: 0.78rem;
-                color: var(--primary-l);
-                font-family: monospace;
-              "
-            >
-              Read analysis → architectures + circuits
-            </div>
-          </a>
-
-          <a
-            class="latest-card"
-            href="papers/quddpm.html"
-            style="display: block; text-decoration: none; color: inherit"
-          >
-            <div class="paper-meta">
-              <span class="paper-year">2024</span>
-              <span class="tag tag-gen">Generative</span>
-              <span class="tag tag-hybrid">Hybrid Q-C</span>
-            </div>
-            <div class="paper-title">QuDDPM · MSQuDDPM</div>
-            <div class="paper-authors">Zhang et al.; Kwun et al.</div>
-            <p
-              style="
-                font-size: 0.84rem;
-                color: var(--muted);
-                margin-top: 0.4rem;
-              "
-            >
-              Diffusion models for quantum states: scrambling circuits add
-              noise, trained circuits with measurement remove it. MSQuDDPM
-              extends this to mixed states.
-            </p>
-            <div
-              style="
-                margin-top: 0.8rem;
-                font-size: 0.78rem;
-                color: var(--primary-l);
-                font-family: monospace;
-              "
-            >
-              Read analysis → forward/reverse process
-            </div>
-          </a>
-
-          <a
-            class="latest-card"
-            href="papers/hhl-qsvt.html"
-            style="display: block; text-decoration: none; color: inherit"
-          >
-            <div class="paper-meta">
-              <span class="paper-year">2009–23</span>
-              <span class="tag tag-algo">Algorithms</span>
-            </div>
-            <div class="paper-title">
-              HHL &amp; QSVT: Quantum Linear Algebra
-            </div>
-            <div class="paper-authors">
-              Harrow, Hassidim, Lloyd; Gilyén et al.
-            </div>
-            <p
-              style="
-                font-size: 0.84rem;
-                color: var(--muted);
-                margin-top: 0.4rem;
-              "
-            >
-              Exponential speedup for linear systems via phase estimation. QSVT
-              unifies quantum algorithms via block-encoding + quantum signal
-              processing.
-            </p>
-            <div
-              style="
-                margin-top: 0.8rem;
-                font-size: 0.78rem;
-                color: var(--primary-l);
-                font-family: monospace;
-              "
-            >
-              Read analysis → circuit complexity
-            </div>
-          </a>
-
-          <div
-            class="latest-card"
-            style="border-color: rgba(74, 222, 128, 0.3)"
-          >
-            <div class="paper-meta">
-              <span class="paper-year" style="background: var(--green)"
-                >2024</span
-              >
-              <span class="tag tag-news">News</span>
-              <span class="tag tag-hw">Hardware</span>
-            </div>
-            <div class="paper-title">Google Willow: Below-Threshold QEC</div>
-            <div class="paper-authors">Google Quantum AI — December 2024</div>
-            <p
-              style="
-                font-size: 0.84rem;
-                color: var(--muted);
-                margin-top: 0.4rem;
-              "
-            >
-              First demonstration of below-threshold quantum error correction.
-              Error rate decreases exponentially as code distance increases. 105
-              physical qubits; RCS benchmark: $10^{25}\times$ classical.
-            </p>
-            <a
-              href="https://arxiv.org/abs/2408.13687"
-              target="_blank"
-              class="btn btn-cyan"
-              style="margin-top: 0.8rem; font-size: 0.75rem"
-              >arXiv →</a
-            >
-          </div>
+        </div>
+        <div style="text-align: center; margin-top: 1.75rem">
+          <a href="papers/index.html" class="btn btn-primary">More: all explainers →</a>
         </div>
       </div>
     </section>
@@ -570,8 +578,10 @@
         <div class="filter-bar">
           <span>Filter:</span>
           <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="core">Foundations</button>
           <button class="filter-btn" data-filter="nlp">NLP / LLM</button>
           <button class="filter-btn" data-filter="vision">Vision</button>
+          <button class="filter-btn" data-filter="eo">Earth Observation</button>
           <button class="filter-btn" data-filter="gen">Generative</button>
           <button class="filter-btn" data-filter="theory">Theory</button>
           <button class="filter-btn" data-filter="algo">Algorithms</button>
@@ -589,8 +599,286 @@
             <div class="grid-2">
               <div class="card paper-card" data-tags="vision,hybrid">
                 <div class="paper-meta">
+                  <span class="paper-year">Dec 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Hybrid Quantum Vision Transformers, Matched Over 30 Runs</div>
+                <div class="paper-authors">Ribes-García, Vives-Gilabert, Martín-Guerrero — arXiv:2612.38891</div>
+                <div class="paper-abstract">
+                  Swaps linear layers of a vision transformer for circuits and compares each with a matching classical model. Shallow circuits match the classical layer but never significantly beat it, and entanglement brings no measurable benefit.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2612.38891"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="eo,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">Dec 2026</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Quantum Machine Learning for Remote Sensing: A Critical Review</div>
+                <div class="paper-authors">Hossain, Dwivedi, Kurmi, Singh, Banerjee — arXiv:2612.32658</div>
+                <div class="paper-abstract">
+                  Reviews 101 studies. Of 41 that replace the circuit with a classical part in the same place, 19 favour quantum, 12 are comparable, eight are mixed and two favour classical. None establishes quantum advantage.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2612.32658"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="gen,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">Dec 2026</span>
+                  <span class="tag tag-gen">Generative</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">HN-JEPA: Hamiltonian-Native JEPA</div>
+                <div class="paper-authors">Guo, Huo, Pan — arXiv:2612.27936</div>
+                <div class="paper-abstract">
+                  A classical encoder sets an Ising Hamiltonian and a fixed quantum evolution samples the latent variables, so no circuit is trained. Matches an ideal classical sampler on synthetic data; also tested on an IBM processor.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2612.27936"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="theory,algo">
+                <div class="paper-meta">
+                  <span class="paper-year">Dec 2026</span>
+                  <span class="tag tag-theory">Theory</span>
+                  <span class="tag tag-algo">Algorithms</span>
+                </div>
+                <div class="paper-title">Quantum HiPPO State-Space Memory</div>
+                <div class="paper-authors">Ebrahimi (draft) — arXiv:2612.26402</div>
+                <div class="paper-abstract">
+                  Treats the memory equation behind state-space models as a quantum linear-dynamics problem, with explicit block-encodings and a full resource count that includes readout limits.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2612.26402"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="gen,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">Oct 2026</span>
+                  <span class="tag tag-gen">Generative</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Quantum-JEPA: Quantum Born Priors for World Models</div>
+                <div class="paper-authors">Liu, Liu, Wu — arXiv:2610.27921</div>
+                <div class="paper-abstract">
+                  Measures a circuit to sample several plausible futures for the same scene. Competitive with few parameters, though not consistently better than strong classical priors. Inference was run on a real quantum processor.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2610.27921"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">Sep 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Empirical Scaling Laws of Quantum Vision Transformers</div>
+                <div class="paper-authors">Li, Gao, Jin et al. — arXiv:2610.13970</div>
+                <div class="paper-abstract">
+                  Fits a power law linking loss to qubits, depth and dataset size. In one regime, adding qubits can make up for having fewer classical encoder parameters.
+                </div>
+                <div class="paper-links">
+                  <a
+                    href="https://arxiv.org/abs/2610.13970"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,eo,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">Jun 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">BiSpectral Mamba with a Quantum Head for Crop Mapping</div>
+                <div class="paper-authors">Khan, Atoofian, Ahmed — arXiv:2606.17222</div>
+                <div class="paper-abstract">
+                  Combines a CNN, bidirectional Mamba and a 4-qubit head for hyperspectral drone images. Reports 84.83% accuracy, against 83.51% without the circuit.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2606.17222"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,eo,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">May 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">HQ-JEPA: Hybrid Quantum JEPA for Radar and Optical Images</div>
+                <div class="paper-authors">Hossain, Patel, Singh, Banerjee — arXiv:2605.31068</div>
+                <div class="paper-abstract">
+                  Pretrains on paired Sentinel-1 and Sentinel-2 images with an 11-qubit SWAP-test similarity as an extra loss. The circuit is used only in training, so the final encoder is fully classical.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2605.31068"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">May 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Hybrid Quantum-MambaVision for Wafer Defects</div>
+                <div class="paper-authors">Sahoo, Sahoo, Wang, Mondal — arXiv:2605.16404</div>
+                <div class="paper-abstract">
+                  Adds a 4-qubit adapter to a MambaVision backbone. Accuracy rises slightly and worst-case calibration improves, while average calibration is level.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2605.16404"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">May 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">QLAM: Quantum Long-Attention Memory</div>
+                <div class="paper-authors">Nguyen, Pandey, Luu — arXiv:2605.13833</div>
+                <div class="paper-abstract">
+                  A quantum take on state-space models in which the hidden state is itself a quantum state. Reports 1.4 to 1.8 points over a classical state-space model on images read as pixel sequences.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2605.13833"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,eo,hybrid">
+                <div class="paper-meta">
                   <span class="paper-year">Apr 2026</span>
                   <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">HQ-UNet: U-Net with a Quantum Bottleneck</div>
+                <div class="paper-authors">Hossain, Patel, Vanani, Banerjee — arXiv:2604.27206</div>
+                <div class="paper-abstract">
+                  Places a 16-qubit convolution-style circuit at the bottleneck of a U-Net for land-cover segmentation. Reports 0.805 mIoU on LandCover.ai.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2604.27206"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,eo,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">Apr 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">HQF-Net: DINOv3 Features with Quantum Skips and Experts</div>
+                <div class="paper-authors">Hossain, Patel, Gole, Singh, Banerjee (CVPR Workshops) — arXiv:2604.06715</div>
+                <div class="paper-abstract">
+                  Frozen DINOv3 features guide a U-Net with circuits on its skip connections and bottleneck. Reports 0.857 mIoU on LandCover.ai, against 0.782 with the quantum modules removed.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2604.06715"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="vision,eo,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">Apr 2026</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-eo">Earth Obs.</span>
                   <span class="tag tag-hybrid">Hybrid Q-C</span>
                 </div>
                 <div class="paper-title">QMC-Net: Data-Aware Quantum Representations for Remote Sensing</div>
@@ -599,6 +887,9 @@
                   Uses statistics of each image band to choose a separate quantum circuit for it, then combines six channels in a hybrid classifier. Reports 93.80% accuracy on EuroSAT and 99.34% on SAT-6.
                 </div>
                 <div class="paper-links">
+                  <a href="papers/jepa-dino-mamba.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
                   <a
                     href="https://arxiv.org/abs/2604.11817"
                     target="_blank"
@@ -638,7 +929,7 @@
                   <a
                     href="papers/hybrid-transformers.html"
                     class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2511.10653"
@@ -671,7 +962,7 @@
                   <a
                     href="papers/barren-plateaus-dla.html"
                     class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2405.00781"
@@ -761,7 +1052,7 @@
                 </div>
                 <div class="paper-links">
                   <a href="papers/hybrid-transformers.html" class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2503.12790"
@@ -771,7 +1062,6 @@
                   >
                 </div>
               </div>
-
 
               <!-- Quantinuum Helios -->
               <div class="card paper-card" data-tags="hw,news">
@@ -799,6 +1089,29 @@
                     href="https://arxiv.org/abs/2511.05465"
                     target="_blank"
                     class="btn btn-cyan"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="nlp,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2025</span>
+                  <span class="tag tag-nlp">NLP/LLM</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">A Survey of Quantum Transformers</div>
+                <div class="paper-authors">Zhang, Zhao, Zhou et al. — arXiv:2504.03192</div>
+                <div class="paper-abstract">
+                  Sorts quantum transformers by how they use circuits: mapping queries, keys and values, computing pairwise or holistic attention, or assisting optimisation.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2504.03192"
+                    target="_blank"
+                    class="btn btn-ghost"
                     >arXiv</a
                   >
                 </div>
@@ -835,7 +1148,7 @@
                   <a
                     href="papers/qvit-cherrat-2024.html"
                     class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2209.08167"
@@ -865,7 +1178,7 @@
                   <a
                     href="papers/barren-plateaus-dla.html"
                     class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2309.09342"
@@ -896,7 +1209,7 @@
                   <a
                     href="papers/hybrid-transformers.html"
                     class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2406.04305"
@@ -926,7 +1239,7 @@
                 </div>
                 <div class="paper-links">
                   <a href="papers/quddpm.html" class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2310.05866"
@@ -953,7 +1266,7 @@
                 </div>
                 <div class="paper-links">
                   <a href="papers/quddpm.html" class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2411.17608"
@@ -990,6 +1303,29 @@
                     href="https://arxiv.org/abs/2408.13687"
                     target="_blank"
                     class="btn btn-cyan"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2024</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Better than Classical? Benchmarking Quantum Models</div>
+                <div class="paper-authors">Bowles, Ahmed, Schuld — arXiv:2403.07059</div>
+                <div class="paper-abstract">
+                  Tests 12 popular quantum models on 160 datasets. Standard classical models do better overall, and removing entanglement often makes no difference or helps.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2403.07059"
+                    target="_blank"
+                    class="btn btn-ghost"
                     >arXiv</a
                   >
                 </div>
@@ -1058,6 +1394,29 @@
                   >
                 </div>
               </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2023</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Does Absence of Barren Plateaus Imply Classical Simulability?</div>
+                <div class="paper-authors">Cerezo, Larocca, García-Martín et al. — Nature Communications 2025</div>
+                <div class="paper-abstract">
+                  Collects evidence that many circuits known to avoid barren plateaus can also be simulated classically after an initial data-gathering phase.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2312.09121"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1085,33 +1444,6 @@
                 <div class="paper-links">
                   <a
                     href="https://arxiv.org/abs/2209.10562"
-                    target="_blank"
-                    class="btn btn-ghost"
-                    >arXiv</a
-                  >
-                </div>
-              </div>
-              <div class="card paper-card" data-tags="vision,theory">
-                <div class="paper-meta">
-                  <span class="paper-year">2022</span>
-                  <span class="tag tag-vision">Vision</span>
-                  <span class="tag tag-theory">Theory</span>
-                </div>
-                <div class="paper-title">
-                  Quantum Convolutional Neural Networks
-                </div>
-                <div class="paper-authors">
-                  Cong, Choi, Lukin — <em>Nature Physics</em> 2019
-                </div>
-                <div class="paper-abstract">
-                  QCNNs mimic classical CNNs using alternating quantum
-                  convolution (local entangling) and pooling (partial
-                  measurement + feed-forward) layers. Efficient classically
-                  simulable special case.
-                </div>
-                <div class="paper-links">
-                  <a
-                    href="https://arxiv.org/abs/1810.03787"
                     target="_blank"
                     class="btn btn-ghost"
                     >arXiv</a
@@ -1147,7 +1479,7 @@
                 </div>
                 <div class="paper-links">
                   <a href="papers/discocat-lambeq.html" class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/2110.04236"
@@ -1157,16 +1489,272 @@
                   >
                 </div>
               </div>
-              <div class="card paper-card" data-tags="algo">
+              <div class="card paper-card" data-tags="core,theory">
                 <div class="paper-meta">
                   <span class="paper-year">2021</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Generalization from Few Training Data</div>
+                <div class="paper-authors">Caro, Huang, Cerezo et al. — Nature Communications 2022</div>
+                <div class="paper-abstract">
+                  Shows the generalisation error of a circuit with $T$ trainable gates and $N$ samples scales at worst as $\sqrt{T/N}$.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2111.05292"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2021</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Quantum Self-Supervised Learning</div>
+                <div class="paper-authors">Jaderberg, Anderson, Xie et al. — arXiv:2103.14653</div>
+                <div class="paper-abstract">
+                  Places a small circuit inside contrastive image representation learning. Reports a numerical advantage over equally structured classical networks in small-scale tests.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2103.14653"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2020 -->
+          <div class="timeline-year-group">
+            <div class="timeline-year-header">
+              <span class="timeline-year-label">2020</span>
+              <div class="timeline-year-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card paper-card" data-tags="core,algo">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-algo">Algorithms</span>
+                </div>
+                <div class="paper-title">Variational Quantum Algorithms (Review)</div>
+                <div class="paper-authors">Cerezo, Arrasmith, Babbush et al. — Nature Reviews Physics 2021</div>
+                <div class="paper-abstract">
+                  The standard overview of training parameterised circuits with a classical optimiser, covering applications, trainability, accuracy and efficiency.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2012.09265"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Power of Data in Quantum Machine Learning</div>
+                <div class="paper-authors">Huang, Broughton, Mohseni et al. — Nature Communications 2021</div>
+                <div class="paper-abstract">
+                  Shows that classical models given data can compete with quantum ones on some classically hard problems, and offers a way to assess potential advantage.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2011.01938"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">The Power of Quantum Neural Networks</div>
+                <div class="paper-authors">Abbas, Sutter, Zoufal et al. — Nature Computational Science 2021</div>
+                <div class="paper-abstract">
+                  Uses effective dimension, based on Fisher information, to compare capacity. Finds some quantum networks score higher than comparable classical ones.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2011.00027"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="gen,vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-gen">Generative</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Experimental Quantum GANs for Image Generation</div>
+                <div class="paper-authors">Huang, Du, Gong et al. — Physical Review Applied 2021</div>
+                <div class="paper-abstract">
+                  Learns and generates handwritten digit images on a superconducting quantum processor.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2010.06201"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Quantum Long Short-Term Memory (QLSTM)</div>
+                <div class="paper-authors">Chen, Yoo, Fang — arXiv:2009.01783</div>
+                <div class="paper-abstract">
+                  A hybrid LSTM built with variational circuits. Learns several kinds of temporal data, and converges faster than its classical counterpart in some tests.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2009.01783"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Data Encoding and Expressive Power</div>
+                <div class="paper-authors">Schuld, Sweke, Meyer — Physical Review A 2021</div>
+                <div class="paper-abstract">
+                  Shows a quantum model is a partial Fourier series in its input. The encoding gates decide which frequencies are available.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2008.08605"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2020</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Recurrent Quantum Neural Networks</div>
+                <div class="paper-authors">Bausch — NeurIPS 2020</div>
+                <div class="paper-abstract">
+                  Builds a recurrent cell from parameterised quantum neurons and applies it to sequence learning and digit classification.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/2006.14619"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2019 -->
+          <div class="timeline-year-group">
+            <div class="timeline-year-header">
+              <span class="timeline-year-label">2019</span>
+              <div class="timeline-year-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card paper-card" data-tags="vision,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">
+                  Quantum Convolutional Neural Networks
+                </div>
+                <div class="paper-authors">
+                  Cong, Choi, Lukin — <em>Nature Physics</em> 2019
+                </div>
+                <div class="paper-abstract">
+                  QCNNs mimic classical CNNs using alternating quantum
+                  convolution (local entangling) and pooling (partial
+                  measurement + feed-forward) layers. Efficient classically
+                  simulable special case.
+                </div>
+                <div class="paper-links">
+                  <a
+                    href="https://arxiv.org/abs/1810.03787"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="algo">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
                   <span class="tag tag-algo">Algorithms</span>
                 </div>
                 <div class="paper-title">
                   ADAPT-VQE: Adaptive Derivative-Assembled VQE
                 </div>
                 <div class="paper-authors">
-                  Grimsley, Economou, Barnes, Mayhall — 2021
+                  Grimsley, Economou, Barnes, Mayhall — 2019
                 </div>
                 <div class="paper-abstract">
                   Iteratively grows ansatz by selecting operators with largest
@@ -1177,45 +1765,6 @@
                 <div class="paper-links">
                   <a
                     href="https://arxiv.org/abs/1812.11173"
-                    target="_blank"
-                    class="btn btn-ghost"
-                    >arXiv</a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2019–2020 -->
-          <div class="timeline-year-group">
-            <div class="timeline-year-header">
-              <span class="timeline-year-label">2009–20</span>
-              <div class="timeline-year-line"></div>
-            </div>
-            <div class="grid-2">
-              <div class="card paper-card" data-tags="algo">
-                <div class="paper-meta">
-                  <span class="paper-year">2009</span>
-                  <span class="tag tag-algo">Algorithms</span>
-                </div>
-                <div class="paper-title">
-                  HHL: Quantum Algorithm for Linear Systems
-                </div>
-                <div class="paper-authors">
-                  Harrow, Hassidim, Lloyd — <em>PRL</em> 2009
-                </div>
-                <div class="paper-abstract">
-                  Solves $A|x\rangle=|b\rangle$ in $O(\log N \cdot
-                  \kappa^2/\epsilon)$ for sparse, well-conditioned $A$.
-                  Exponential speedup over classical; caveats on state
-                  preparation and readout.
-                </div>
-                <div class="paper-links">
-                  <a href="papers/hhl-qsvt.html" class="btn btn-primary"
-                    >Analysis</a
-                  >
-                  <a
-                    href="https://arxiv.org/abs/0811.3171"
                     target="_blank"
                     class="btn btn-ghost"
                     >arXiv</a
@@ -1246,28 +1795,6 @@
                   >
                 </div>
               </div>
-              <div class="card paper-card" data-tags="nlp">
-                <div class="paper-meta">
-                  <span class="paper-year">2010–20</span>
-                  <span class="tag tag-nlp">NLP/LLM</span>
-                </div>
-                <div class="paper-title">
-                  DisCoCat: Compositional Distributional Quantum NLP
-                </div>
-                <div class="paper-authors">
-                  Coecke, Sadrzadeh, Clark — 2010; Meichanetzidis et al. — 2020
-                </div>
-                <div class="paper-abstract">
-                  Categorical framework: grammar → string diagram → quantum
-                  circuit. Noun meanings = quantum states; verbs = quantum
-                  channels. Meaning composition = circuit composition.
-                </div>
-                <div class="paper-links">
-                  <a href="papers/discocat-lambeq.html" class="btn btn-primary"
-                    >Analysis</a
-                  >
-                </div>
-              </div>
               <div class="card paper-card" data-tags="algo">
                 <div class="paper-meta">
                   <span class="paper-year">2019</span>
@@ -1287,10 +1814,531 @@
                 </div>
                 <div class="paper-links">
                   <a href="papers/hhl-qsvt.html" class="btn btn-primary"
-                    >Analysis</a
+                    >Explainer</a
                   >
                   <a
                     href="https://arxiv.org/abs/1806.01838"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Transfer Learning in Hybrid Networks</div>
+                <div class="paper-authors">Mari, Bromley, Izaac et al. — Quantum 2020</div>
+                <div class="paper-abstract">
+                  Attaches a small trainable circuit to a pre-trained classical network, a design many later image models reuse.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1912.08278"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-core">Foundations</span>
+                </div>
+                <div class="paper-title">Quantum Graph Neural Networks</div>
+                <div class="paper-authors">Verdon, McCourt, Luzhnica et al. — arXiv:1909.12264</div>
+                <div class="paper-abstract">
+                  Circuits shaped by a graph, with recurrent and convolutional versions. Used for Hamiltonian learning, clustering and graph isomorphism.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1909.12264"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Data Re-uploading for a Universal Classifier</div>
+                <div class="paper-authors">Pérez-Salinas, Cervera-Lierta, Gil-Fuster, Latorre — Quantum 2020</div>
+                <div class="paper-abstract">
+                  Shows that a single qubit can act as a universal classifier if the input is loaded repeatedly between trainable gates.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1907.02085"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Variational Circuits for Deep Reinforcement Learning</div>
+                <div class="paper-authors">Chen, Yang, Qi et al. — arXiv:1907.00397</div>
+                <div class="paper-abstract">
+                  Recasts experience replay and target networks for variational circuits, using fewer parameters than classical networks.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1907.00397"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,vision,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2019</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-vision">Vision</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Quanvolutional Neural Networks</div>
+                <div class="paper-authors">Henderson, Shakya, Pradhan, Cook — arXiv:1904.04767</div>
+                <div class="paper-abstract">
+                  Uses small random circuits as image filters ahead of a classical network, an early template for hybrid vision models.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1904.04767"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2018 -->
+          <div class="timeline-year-group">
+            <div class="timeline-year-header">
+              <span class="timeline-year-label">2018</span>
+              <div class="timeline-year-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Analytic Gradients on Quantum Hardware</div>
+                <div class="paper-authors">Schuld, Bergholm, Gogolin et al. — Physical Review A 2019</div>
+                <div class="paper-abstract">
+                  Develops the parameter-shift rule: exact gradients from running the same circuit twice with one parameter shifted.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1811.11184"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">PennyLane: Differentiable Quantum Programming</div>
+                <div class="paper-authors">Bergholm, Izaac, Schuld et al. — arXiv:1811.04968</div>
+                <div class="paper-abstract">
+                  The software framework that lets circuits be trained inside PyTorch, TensorFlow and JAX models.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1811.04968"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                </div>
+                <div class="paper-title">Continuous-Variable Quantum Neural Networks</div>
+                <div class="paper-authors">Killoran, Bromley, Arrazola et al. — Physical Review Research 2019</div>
+                <div class="paper-abstract">
+                  Builds neural networks from modes of light. Gaussian gates act as linear layers and non-Gaussian gates supply the nonlinearity.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1806.06871"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Quantum-Enhanced Feature Spaces</div>
+                <div class="paper-authors">Havlíček, Córcoles, Temme et al. — Nature 2019</div>
+                <div class="paper-abstract">
+                  Runs a variational classifier and a quantum kernel method on a superconducting processor.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1804.11326"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,gen">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-gen">Generative</span>
+                </div>
+                <div class="paper-title">Quantum Generative Adversarial Learning</div>
+                <div class="paper-authors">Lloyd, Weedbrook — Physical Review Letters 2018</div>
+                <div class="paper-abstract">
+                  Introduces quantum GANs and shows the adversarial game settles where the generator reproduces the data.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1804.09139"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,gen">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-gen">Generative</span>
+                </div>
+                <div class="paper-title">Quantum Generative Adversarial Networks</div>
+                <div class="paper-authors">Dallaire-Demers, Killoran — Physical Review A 2018</div>
+                <div class="paper-abstract">
+                  Shows how to build and train GANs from circuits, including how to compute their gradients with another circuit.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1804.08641"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                </div>
+                <div class="paper-title">Circuit-Centric Quantum Classifiers</div>
+                <div class="paper-authors">Schuld, Bocharov, Svore, Wiebe — Physical Review A 2020</div>
+                <div class="paper-abstract">
+                  A low-depth classifier with amplitude encoding whose parameter count grows poly-logarithmically with input size.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1804.00633"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Barren Plateaus in Quantum Neural Networks</div>
+                <div class="paper-authors">McClean, Boixo, Smelyanskiy et al. — Nature Communications 2018</div>
+                <div class="paper-abstract">
+                  The paper that named the problem: in random circuits, usable gradients become exponentially unlikely as qubits are added.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1803.11173"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Machine Learning in Feature Hilbert Spaces</div>
+                <div class="paper-authors">Schuld, Killoran — Physical Review Letters 2019</div>
+                <div class="paper-abstract">
+                  Treats encoding as a feature map, linking quantum models to classical kernel methods.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1803.07128"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,hybrid">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-hybrid">Hybrid Q-C</span>
+                </div>
+                <div class="paper-title">Quantum Circuit Learning</div>
+                <div class="paper-authors">Mitarai, Negoro, Kitagawa, Fujii — Physical Review A 2018</div>
+                <div class="paper-abstract">
+                  Sets out the hybrid loop: a low-depth circuit learns a task as a classical computer tunes its parameters.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1803.00745"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core">
+                <div class="paper-meta">
+                  <span class="paper-year">2018</span>
+                  <span class="tag tag-core">Foundations</span>
+                </div>
+                <div class="paper-title">Classification with Quantum Neural Networks</div>
+                <div class="paper-authors">Farhi, Neven — arXiv:1802.06002</div>
+                <div class="paper-abstract">
+                  An early supervised quantum neural network, in which measuring one readout qubit gives the predicted label.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1802.06002"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2016 -->
+          <div class="timeline-year-group">
+            <div class="timeline-year-header">
+              <span class="timeline-year-label">2016</span>
+              <div class="timeline-year-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card paper-card" data-tags="core">
+                <div class="paper-meta">
+                  <span class="paper-year">2016</span>
+                  <span class="tag tag-core">Foundations</span>
+                </div>
+                <div class="paper-title">Quantum Autoencoders</div>
+                <div class="paper-authors">Romero, Olson, Aspuru-Guzik — Quantum Science and Technology 2017</div>
+                <div class="paper-abstract">
+                  Trains a circuit to compress quantum states into fewer qubits, demonstrated on ground states from quantum simulation.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1612.02806"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,theory">
+                <div class="paper-meta">
+                  <span class="paper-year">2016</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-theory">Theory</span>
+                </div>
+                <div class="paper-title">Quantum Machine Learning (Review)</div>
+                <div class="paper-authors">Biamonte, Wittek, Pancotti et al. — Nature 2017</div>
+                <div class="paper-abstract">
+                  The widely cited review that framed the field, its hopes for speedups and its hardware and software challenges.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1611.09347"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="core,gen">
+                <div class="paper-meta">
+                  <span class="paper-year">2016</span>
+                  <span class="tag tag-core">Foundations</span>
+                  <span class="tag tag-gen">Generative</span>
+                </div>
+                <div class="paper-title">Quantum Boltzmann Machine</div>
+                <div class="paper-authors">Amin, Andriyash, Rolfe et al. — Physical Review X 2018</div>
+                <div class="paper-abstract">
+                  Extends Boltzmann machines with a transverse-field Ising model and shows how to train them using bounds.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/foundations.html" class="btn btn-primary"
+                    >Foundations</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1601.02036"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2009–2010 -->
+          <div class="timeline-year-group">
+            <div class="timeline-year-header">
+              <span class="timeline-year-label">2009–10</span>
+              <div class="timeline-year-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card paper-card" data-tags="algo">
+                <div class="paper-meta">
+                  <span class="paper-year">2009</span>
+                  <span class="tag tag-algo">Algorithms</span>
+                </div>
+                <div class="paper-title">
+                  HHL: Quantum Algorithm for Linear Systems
+                </div>
+                <div class="paper-authors">
+                  Harrow, Hassidim, Lloyd — <em>PRL</em> 2009
+                </div>
+                <div class="paper-abstract">
+                  Solves $A|x\rangle=|b\rangle$ in $O(\log N \cdot
+                  \kappa^2/\epsilon)$ for sparse, well-conditioned $A$.
+                  Exponential speedup over classical; caveats on state
+                  preparation and readout.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/hhl-qsvt.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/0811.3171"
+                    target="_blank"
+                    class="btn btn-ghost"
+                    >arXiv</a
+                  >
+                </div>
+              </div>
+              <div class="card paper-card" data-tags="nlp">
+                <div class="paper-meta">
+                  <span class="paper-year">2010–20</span>
+                  <span class="tag tag-nlp">NLP/LLM</span>
+                </div>
+                <div class="paper-title">
+                  DisCoCat: Compositional Distributional Quantum NLP
+                </div>
+                <div class="paper-authors">
+                  Coecke, Sadrzadeh, Clark — 2010; Meichanetzidis et al. — 2020
+                </div>
+                <div class="paper-abstract">
+                  Categorical framework: grammar → string diagram → quantum
+                  circuit. Noun meanings = quantum states; verbs = quantum
+                  channels. Meaning composition = circuit composition.
+                </div>
+                <div class="paper-links">
+                  <a href="papers/discocat-lambeq.html" class="btn btn-primary"
+                    >Explainer</a
+                  >
+                  <a
+                    href="https://arxiv.org/abs/1003.4394"
                     target="_blank"
                     class="btn btn-ghost"
                     >arXiv</a
@@ -1313,8 +2361,8 @@
           <div class="section-line"></div>
         </div>
         <p class="text-muted" style="margin-bottom: 1.5rem">
-          Key processors powering quantum ML research in the pre-fault-tolerant
-          era.
+          Leading machines across four technologies, and what each has shown so
+          far.
         </p>
         <div class="grid-3" style="align-items:stretch">
           <div class="milestone-card card">
@@ -1322,110 +2370,123 @@
             <div class="milestone-name">Willow</div>
             <div class="milestone-date">December 2024</div>
             <ul class="milestone-highlights">
-              <li>105 physical qubits (superconducting)</li>
-              <li>
-                <strong>Below-threshold QEC</strong> — first ever demonstration
-              </li>
-              <li>Error ∝ $e^{-d/d_0}$ with code distance $d$</li>
-              <li>RCS: $10^{25}\times$ classical supercomputer</li>
-              <li>Surface code distance 3, 5, 7 experiments</li>
+              <li>105 qubits; error correction below the surface-code threshold</li>
+              <li>Logical error falls 2.14× with each step up in code distance</li>
+              <li>Distance-7 code uses 101 qubits at 0.143% error per cycle</li>
+              <li>2025: "Quantum Echoes" experiment, reported to run over 10,000× faster than classical methods</li>
             </ul>
             <div class="hw-spec">
               <span class="hw-spec-item">105 qubits</span>
               <span class="hw-spec-item">Superconducting</span>
-              <span class="hw-spec-item">Below-threshold QEC</span>
+            </div>
+            <div class="milestone-links">
+              <a href="https://arxiv.org/abs/2408.13687" target="_blank" rel="noopener">Paper ↗</a>
             </div>
           </div>
 
           <div class="milestone-card card">
             <div class="milestone-org">Quantinuum</div>
             <div class="milestone-name">Helios</div>
-            <div class="milestone-date">2025</div>
+            <div class="milestone-date">November 2025</div>
             <ul class="milestone-highlights">
-              <li>98 fully-connected qubits (trapped ion)</li>
-              <li>$>99.9\%$ two-qubit gate fidelity</li>
-              <li>Native mid-circuit measurement &amp; reset</li>
-              <li>All-to-all connectivity (no SWAP overhead)</li>
-              <li>Long coherence times: $T_2 \sim$ seconds</li>
+              <li>98 qubits, each able to interact with any other</li>
+              <li>99.921% two-qubit and 99.9975% single-qubit gate fidelity</li>
+              <li>50 logical qubits listed by Quantinuum</li>
+              <li>Available through the cloud and on-premises</li>
             </ul>
             <div class="hw-spec">
               <span class="hw-spec-item">98 qubits</span>
-              <span class="hw-spec-item">Trapped Ion</span>
-              <span class="hw-spec-item">&gt;99.9% fidelity</span>
+              <span class="hw-spec-item">Trapped ion</span>
+            </div>
+            <div class="milestone-links">
+              <a href="https://arxiv.org/abs/2511.05465" target="_blank" rel="noopener">Paper ↗</a>
+              <a href="https://www.quantinuum.com/products-solutions/quantinuum-systems/helios" target="_blank" rel="noopener">Specs ↗</a>
             </div>
           </div>
 
           <div class="milestone-card card">
             <div class="milestone-org">IBM Quantum</div>
-            <div class="milestone-name">Heron r2</div>
-            <div class="milestone-date">2024–2025</div>
+            <div class="milestone-name">Nighthawk r2</div>
+            <div class="milestone-date">2026</div>
             <ul class="milestone-highlights">
-              <li>156 qubits (fixed-frequency, tunable coupler)</li>
-              <li>Reduced crosstalk vs. Eagle/Falcon</li>
-              <li>Quantum volume 128+ per chip cluster</li>
-              <li>Backbone of IBM Quantum Network</li>
-              <li>Enables 1000+ qubit via modular linking</li>
+              <li>120 programmable qubits on a square lattice</li>
+              <li>Accurate circuits with more than 7,500 operations</li>
+              <li>Up to 100,000 samples per second, 25× faster than Heron</li>
+              <li>Next: Nighthawk r3 with 520 programmable qubits, announced November 2026</li>
             </ul>
             <div class="hw-spec">
-              <span class="hw-spec-item">156 qubits</span>
+              <span class="hw-spec-item">120 qubits</span>
               <span class="hw-spec-item">Superconducting</span>
-              <span class="hw-spec-item">Tunable coupler</span>
             </div>
-          </div>
-
-          <div class="milestone-card card">
-            <div class="milestone-org">D-Wave</div>
-            <div class="milestone-name">Advantage2 (Prototype)</div>
-            <div class="milestone-date">2023–2024</div>
-            <ul class="milestone-highlights">
-              <li>~7,000 qubits on Zephyr topology</li>
-              <li>20 connections/qubit — densest D-Wave graph</li>
-              <li>Lower noise vs. Pegasus (Advantage1)</li>
-              <li>Optimised for combinatorial optimisation via QA</li>
-              <li>Hybrid solvers bridge classical + quantum workloads</li>
-            </ul>
-            <div class="hw-spec">
-              <span class="hw-spec-item">~7000 qubits</span>
-              <span class="hw-spec-item">Quantum Annealing</span>
-              <span class="hw-spec-item">Zephyr</span>
+            <div class="milestone-links">
+              <a href="https://www.ibm.com/quantum/blog/qdc-2026" target="_blank" rel="noopener">IBM update ↗</a>
             </div>
           </div>
 
           <div class="milestone-card card">
             <div class="milestone-org">IonQ</div>
-            <div class="milestone-name">Forte Enterprise</div>
-            <div class="milestone-date">2024–2025</div>
+            <div class="milestone-name">Tempo and Superion 256</div>
+            <div class="milestone-date">2025–2026</div>
             <ul class="milestone-highlights">
-              <li>35 algorithmic qubits (#AQ35)</li>
-              <li>Barium ion platform — dual-species (Ba⁺ + Yb⁺)</li>
-              <li>Native two-qubit gate: MS (Mølmer-Sørensen)</li>
-              <li>All-to-all connectivity — no SWAP overhead</li>
-              <li>Cloud-accessible via AWS Braket &amp; Azure Quantum</li>
+              <li>Tempo: 100 qubits and 99.9% fidelity as design targets</li>
+              <li>Superion 256: chip-based system, first ions trapped in a prototype</li>
+              <li>Superion deliveries planned for 2027</li>
+              <li>99.99% two-qubit fidelity shown in the lab in October 2025</li>
             </ul>
             <div class="hw-spec">
-              <span class="hw-spec-item">35 #AQ</span>
-              <span class="hw-spec-item">Trapped Ion (Ba)</span>
-              <span class="hw-spec-item">Cloud</span>
+              <span class="hw-spec-item">100–256 qubits</span>
+              <span class="hw-spec-item">Trapped ion</span>
+            </div>
+            <div class="milestone-links">
+              <a href="https://ionq.com/quantum-systems/tempo" target="_blank" rel="noopener">Tempo ↗</a>
+              <a href="https://ionq.com/roadmap" target="_blank" rel="noopener">Roadmap ↗</a>
             </div>
           </div>
 
           <div class="milestone-card card">
-            <div class="milestone-org">PsiQuantum</div>
-            <div class="milestone-name">Photonic QC (Roadmap)</div>
-            <div class="milestone-date">2026+ target</div>
+            <div class="milestone-org">Harvard, MIT and QuEra</div>
+            <div class="milestone-name">Neutral-atom processor</div>
+            <div class="milestone-date">2025</div>
             <ul class="milestone-highlights">
-              <li>Silicon photonics — room-temperature operation</li>
-              <li>Fusion-based quantum computation (FBQC)</li>
-              <li>Targets millions of physical photonic qubits</li>
-              <li>Fault-tolerant architecture from the ground up</li>
-              <li>Manufactured on standard CMOS foundry processes</li>
+              <li>Up to 448 atoms, rearranged during the computation</li>
+              <li>Demonstrates the key parts of a universal fault-tolerant architecture</li>
+              <li>Error correction 2.14× below threshold in a four-round test</li>
+              <li>QuEra also offers Aquila, a 256-qubit analogue machine, in the cloud</li>
             </ul>
             <div class="hw-spec">
-              <span class="hw-spec-item">Photonic</span>
-              <span class="hw-spec-item">FBQC</span>
-              <span class="hw-spec-item">CMOS fab</span>
+              <span class="hw-spec-item">448 atoms</span>
+              <span class="hw-spec-item">Neutral atom</span>
+            </div>
+            <div class="milestone-links">
+              <a href="https://arxiv.org/abs/2506.20661" target="_blank" rel="noopener">Paper ↗</a>
+              <a href="https://www.quera.com/aquila" target="_blank" rel="noopener">Aquila ↗</a>
             </div>
           </div>
+
+          <div class="milestone-card card">
+            <div class="milestone-org">D-Wave</div>
+            <div class="milestone-name">Advantage2</div>
+            <div class="milestone-date">May 2025</div>
+            <ul class="milestone-highlights">
+              <li>4,400+ qubits, generally available</li>
+              <li>Zephyr layout: each qubit connects to 20 others</li>
+              <li>Built for optimisation by annealing, not general circuits</li>
+              <li>D-Wave bought gate-model company Quantum Circuits in January 2026</li>
+            </ul>
+            <div class="hw-spec">
+              <span class="hw-spec-item">4,400+ qubits</span>
+              <span class="hw-spec-item">Quantum annealing</span>
+            </div>
+            <div class="milestone-links">
+              <a href="https://www.dwavequantum.com/news/d-wave-announces-general-availability-of-advantage2-quantum-computer-its-most-advanced-and-performant-system" target="_blank" rel="noopener">Announcement ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top: 1.5rem">
+          <strong>Still being built:</strong> IBM plans Starling, with 200
+          logical qubits, for 2029. PsiQuantum, which is building a photonic
+          machine, broke ground in Australia in June 2026 and has not yet shown
+          a full system.
         </div>
       </div>
     </section>
@@ -1439,8 +2500,8 @@
           <div class="section-line"></div>
         </div>
         <p class="text-muted" style="margin-bottom: 1.5rem">
-          Conferences publishing quantum ML, quantum computing, and hybrid AI
-          research.
+          Upcoming conferences for quantum ML and hybrid AI research, in date
+          order.
         </p>
         <div style="overflow-x: auto">
           <table class="conf-table">
@@ -1449,85 +2510,128 @@
                 <th>Conference</th>
                 <th>Full Name</th>
                 <th>Focus</th>
-                <th>Typical Dates</th>
-                <th>Submission</th>
+                <th>Dates</th>
+                <th>Place</th>
+                <th>Paper Deadline</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="conf-name">QIP</span></td>
+                <td><a class="conf-name" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI-27</a></td>
+                <td>AAAI Conference on Artificial Intelligence</td>
+                <td>Broad AI, with quantum topics in the main track and workshops</td>
+                <td data-label="Dates" class="conf-date">16–23 Feb 2027</td>
+                <td data-label="Place" class="conf-date">Montréal, Canada</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2026-07-28">28 Jul 2026</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://qipconference.org/2027/" target="_blank" rel="noopener">QIP 2027</a></td>
                 <td>Quantum Information Processing</td>
-                <td>Core quantum computing, algorithms, QML theory</td>
-                <td class="conf-date">Jan–Feb annually</td>
-                <td class="conf-deadline">Sep–Oct prior year</td>
+                <td>Theory of quantum information and computation</td>
+                <td data-label="Dates" class="conf-date">20–26 Feb 2027</td>
+                <td data-label="Place" class="conf-date">Singapore</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2026-10-05">5 Oct 2026 (talks)</td>
               </tr>
               <tr>
-                <td><span class="conf-name">NeurIPS</span></td>
+                <td><a class="conf-name" href="https://summit.aps.org/" target="_blank" rel="noopener">APS Summit</a></td>
+                <td>APS Global Physics Summit (includes the former March Meeting)</td>
+                <td>Quantum hardware, physics and quantum ML</td>
+                <td data-label="Dates" class="conf-date">11–16 Apr 2027</td>
+                <td data-label="Place" class="conf-date">Atlanta, USA and online</td>
+                <td data-label="Deadline" class="conf-deadline">See website</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://iclr.cc/Conferences/2027/Dates" target="_blank" rel="noopener">ICLR 2027</a></td>
+                <td>International Conference on Learning Representations</td>
+                <td>Deep learning</td>
+                <td data-label="Dates" class="conf-date">26–30 Apr 2027</td>
+                <td data-label="Place" class="conf-date">San Francisco, USA</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2026-09-25">25 Sep 2026</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://cvpr.thecvf.com/Conferences/2027/Dates" target="_blank" rel="noopener">CVPR 2027</a></td>
+                <td>Computer Vision and Pattern Recognition</td>
+                <td>Computer vision; hybrid vision models appear in its workshops</td>
+                <td data-label="Dates" class="conf-date">20–24 Jun 2027</td>
+                <td data-label="Place" class="conf-date">Seattle, USA</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2026-11-16">16 Nov 2026</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://www.2027.ieeeigarss.org/" target="_blank" rel="noopener">IGARSS 2027</a></td>
+                <td>IEEE Geoscience and Remote Sensing Symposium</td>
+                <td>Earth observation, including quantum ML for satellite data</td>
+                <td data-label="Dates" class="conf-date">11–16 Jul 2027</td>
+                <td data-label="Place" class="conf-date">Reykjavík, Iceland</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2027-01-11">11 Jan 2027</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://icml.cc/Conferences/2027/Dates" target="_blank" rel="noopener">ICML 2027</a></td>
+                <td>International Conference on Machine Learning</td>
+                <td>Machine learning theory and methods</td>
+                <td data-label="Dates" class="conf-date">31 Jul – 6 Aug 2027</td>
+                <td data-label="Place" class="conf-date">See website</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2027-01-22">22 Jan 2027 (abstract 14 Jan)</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://qce.quantum.ieee.org/2027/submission-deadlines/" target="_blank" rel="noopener">IEEE QCE27</a></td>
+                <td>IEEE Quantum Week</td>
+                <td>Quantum computing and engineering</td>
+                <td data-label="Dates" class="conf-date">10–15 Oct 2027</td>
+                <td data-label="Place" class="conf-date">Raleigh, USA</td>
+                <td data-label="Deadline" class="conf-deadline" data-deadline="2027-04-26">26 Apr 2027 (abstract 19 Apr)</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://qtml2026.nithecs.ac.za/" target="_blank" rel="noopener">QTML</a></td>
+                <td>Quantum Techniques in Machine Learning</td>
+                <td>The main dedicated quantum ML conference</td>
+                <td data-label="Dates" class="conf-date">22–27 Nov 2027</td>
+                <td data-label="Place" class="conf-date">Barcelona, Spain</td>
+                <td data-label="Deadline" class="conf-deadline">Not yet announced</td>
+              </tr>
+              <tr>
+                <td><a class="conf-name" href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2027</a></td>
                 <td>Neural Information Processing Systems</td>
-                <td>ML/DL including QML workshop tracks</td>
-                <td class="conf-date">December annually</td>
-                <td class="conf-deadline">May–Jun</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">ICML</span></td>
-                <td>Int'l Conference on Machine Learning</td>
-                <td>ML theory; QML workshop (QuantumML@ICML)</td>
-                <td class="conf-date">July annually</td>
-                <td class="conf-deadline">Jan–Feb</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">ICLR</span></td>
-                <td>Int'l Conference on Learning Representations</td>
-                <td>Deep learning; quantum-enhanced models</td>
-                <td class="conf-date">April–May annually</td>
-                <td class="conf-deadline">Sep–Oct prior year</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">APS March</span></td>
-                <td>APS March Meeting</td>
-                <td>Quantum hardware, condensed matter, QML</td>
-                <td class="conf-date">March annually</td>
-                <td class="conf-deadline">Nov prior year</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">IEEE QCE</span></td>
-                <td>
-                  IEEE Int'l Conference on Quantum Computing &amp; Engineering
-                </td>
-                <td>Engineering aspects of quantum computing</td>
-                <td class="conf-date">September annually</td>
-                <td class="conf-deadline">April</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">Nature Physics</span></td>
-                <td>Nature Physics (journal)</td>
-                <td>Flagship for experimental QML/hardware results</td>
-                <td class="conf-date">Ongoing</td>
-                <td class="conf-deadline">Continuous</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">PRX Quantum</span></td>
-                <td>Physical Review X Quantum</td>
-                <td>High-impact quantum computing &amp; QML papers</td>
-                <td class="conf-date">Ongoing</td>
-                <td class="conf-deadline">Continuous</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">Quantum</span></td>
-                <td>Quantum (Verein Quantenjournal)</td>
-                <td>Open-access quantum information &amp; algorithms</td>
-                <td class="conf-date">Ongoing</td>
-                <td class="conf-deadline">Continuous</td>
-              </tr>
-              <tr>
-                <td><span class="conf-name">AAAI QAI</span></td>
-                <td>AAAI Workshop on Quantum AI</td>
-                <td>AI applications of quantum computing</td>
-                <td class="conf-date">February (with AAAI)</td>
-                <td class="conf-deadline">Oct–Nov prior year</td>
+                <td>Machine learning, with quantum topics</td>
+                <td data-label="Dates" class="conf-date">Usually December</td>
+                <td data-label="Place" class="conf-date">Not yet announced</td>
+                <td data-label="Deadline" class="conf-deadline">Usually May (6 May in 2026)</td>
               </tr>
             </tbody>
           </table>
+        </div>
+        <p class="text-muted" style="margin-top: 0.75rem; font-size: 0.82rem">
+          Checked on 24 December 2026 against each official site. Confirm there
+          before you plan a submission.
+        </p>
+
+        <div style="margin-top: 2rem">
+          <h3
+            style="
+              font-size: 1.05rem;
+              margin-bottom: 1rem;
+              color: var(--primary-l);
+            "
+          >
+            Journals That Accept Papers All Year
+          </h3>
+          <div class="grid-4">
+            <a class="card arxiv-cat-card" href="https://journals.aps.org/prxquantum/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit">
+              <div class="arxiv-cat-label">PRX Quantum ↗</div>
+              <div class="arxiv-cat-desc">High-impact quantum computing and quantum ML</div>
+            </a>
+            <a class="card arxiv-cat-card" href="https://quantum-journal.org/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit">
+              <div class="arxiv-cat-label">Quantum ↗</div>
+              <div class="arxiv-cat-desc">Open-access, community-run journal</div>
+            </a>
+            <a class="card arxiv-cat-card" href="https://www.nature.com/nphys/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit">
+              <div class="arxiv-cat-label">Nature Physics ↗</div>
+              <div class="arxiv-cat-desc">Major experimental and hardware results</div>
+            </a>
+            <a class="card arxiv-cat-card" href="https://link.springer.com/journal/42484" target="_blank" rel="noopener" style="text-decoration: none; color: inherit">
+              <div class="arxiv-cat-label">Quantum Machine Intelligence ↗</div>
+              <div class="arxiv-cat-desc">Dedicated to quantum ML and quantum AI</div>
+            </a>
+          </div>
         </div>
 
         <!-- Key arXiv categories -->

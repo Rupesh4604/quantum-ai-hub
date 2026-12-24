@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foundations of Hybrid Quantum Deep Learning | Quantum AI Hub</title>
+  <meta name="description" content="The core ideas behind hybrid quantum deep learning: encoding, parameterised circuits, Fourier view, gradients, kernels, architectures and limits, with key papers and runnable PennyLane code."/>
+  <meta name="author" content="Rupesh Kumar Yadav Mediboyina"/>
+  <link rel="canonical" href="https://quantum.rupeshmediboyina.dev/papers/foundations.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Quantum AI Hub"/>
+  <meta property="og:title" content="Foundations of Hybrid Quantum Deep Learning | Quantum AI Hub"/>
+  <meta property="og:description" content="The core ideas behind hybrid quantum deep learning: encoding, parameterised circuits, Fourier view, gradients, kernels, architectures and limits, with key papers and runnable PennyLane code."/>
+  <meta property="og:url" content="https://quantum.rupeshmediboyina.dev/papers/foundations.html"/>
+  <meta name="twitter:card" content="summary"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/light.css" />
+  <script>try{if(localStorage.getItem("quantum-ai-hub-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+  <script src="../assets/js/theme.js" defer></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'ams' },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">⬡ Quantum<span>AI</span>Hub</a>
+    <div class="nav-sections">
+      <a href="../index.html">Papers</a>
+      <a href="index.html" class="active">Explainers</a>
+      <a href="../index.html#hardware">Hardware</a>
+      <a href="../index.html#conferences">Conferences</a>
+    </div>
+    <div class="nav-papers">
+          <a href="foundations.html" class="active">Foundations</a>
+          <span class="nav-sep">·</span>
+          <a href="jepa-dino-mamba.html">JEPA / Mamba</a>
+          <span class="nav-sep">·</span>
+          <a href="qvit-cherrat-2024.html">QViT</a>
+          <span class="nav-sep">·</span>
+          <a href="barren-plateaus-dla.html">Barren Plateaus</a>
+          <span class="nav-sep">·</span>
+          <a href="hybrid-transformers.html">Transformers</a>
+          <span class="nav-sep">·</span>
+          <a href="quddpm.html">Diffusion</a>
+    </div>
+    <div class="nav-search" title="Press / to search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search…" readonly/>
+      <span class="nav-kbd">/</span>
+    </div>
+  </div>
+</nav>
+<div id="search-overlay">
+  <div class="search-box">
+    <input id="search-input" class="search-input" type="text" placeholder="Search papers…"/>
+    <div id="search-results" class="search-results"></div>
+    <div class="search-hint">↵ open · Esc close</div>
+  </div>
+</div>
+
+<div class="container-narrow">
+  <div style="padding-top:2rem">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span class="breadcrumb-sep">/</span>
+      <a href="index.html">Explainers</a><span class="breadcrumb-sep">/</span>
+      <span>Foundations</span>
+    </div>
+  </div>
+
+  <div class="paper-page-header">
+    <div class="paper-page-meta">
+      <span class="paper-year">2016–2025</span>
+      <span class="tag tag-core">Foundations</span>
+      <span class="tag tag-hybrid">Hybrid Q-C</span>
+    </div>
+    <h1 class="paper-page-title">Foundations of Hybrid Quantum Deep Learning</h1>
+    <div class="paper-page-authors">The ideas that later hybrid models build on, with the papers that introduced them and a small working example</div>
+  </div>
+
+  <div class="toc">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#loop">The Hybrid Loop</a></li>
+      <li><a href="#encoding">Getting Data In</a></li>
+      <li><a href="#fourier">What a Circuit Can Learn</a></li>
+      <li><a href="#gradients">Getting Gradients Out</a></li>
+      <li><a href="#kernels">The Kernel View</a></li>
+      <li><a href="#architectures">Deep Learning Architectures, Made Quantum</a></li>
+      <li><a href="#limits">Limits Worth Knowing</a></li>
+      <li><a href="#code">A Hybrid Model You Can Run</a></li>
+    </ol>
+  </div>
+
+  <div class="content-section" id="loop">
+    <h2>1. The Hybrid Loop</h2>
+    <p>Almost every model on this site shares one pattern. A quantum circuit with adjustable angles turns an input into measured numbers, and a classical optimiser updates the angles. <a href="https://arxiv.org/abs/1803.00745" target="_blank" rel="noopener">Quantum circuit learning</a> (Mitarai et al.) and <a href="https://arxiv.org/abs/1802.06002" target="_blank" rel="noopener">Farhi &amp; Neven</a> set it out for supervised learning in 2018. <a href="https://arxiv.org/abs/2012.09265" target="_blank" rel="noopener">Variational Quantum Algorithms</a> (Cerezo et al.) is the standard review.</p>
+    <div class="math-block">
+      $$f_\theta(x) = \langle 0|\,U^\dagger(x,\theta)\,O\,U(x,\theta)\,|0\rangle$$
+    </div>
+    <div class="math-label">Eq. (1) — The model output is the average value of a measurement $O$ after running the circuit $U$</div>
+    <div class="arch-diagram">
+<pre>
+ x ─→ [classical layers] ─→ [encode] ─→ [trainable gates θ] ─→ [measure] ─→ [classical layers] ─→ loss
+                                               ▲                                                     │
+                                               └──────────────── update θ ◄── gradients ◄────────────┘
+</pre>
+    </div>
+  </div>
+
+  <div class="content-section" id="encoding">
+    <h2>2. Getting Data In</h2>
+    <p>Classical numbers must become a quantum state first. The two common choices trade qubits against circuit depth:</p>
+    <div class="math-block">
+      $$\text{angle: }\; |x\rangle = \bigotimes_{i=1}^{n} R_Y(x_i)|0\rangle \qquad\qquad \text{amplitude: }\; |x\rangle = \frac{1}{\|x\|}\sum_{j=1}^{2^n} x_j\,|j\rangle$$
+    </div>
+    <div class="math-label">Eq. (2) — $n$ qubits hold $n$ features with angles, or $2^n$ with amplitudes, which generally need much deeper circuits to prepare</div>
+    <p><a href="https://arxiv.org/abs/1804.00633" target="_blank" rel="noopener">Circuit-centric classifiers</a> (Schuld et al.) use amplitude encoding, so the number of trainable parameters grows only poly-logarithmically with the input size. <a href="https://arxiv.org/abs/1907.02085" target="_blank" rel="noopener">Data re-uploading</a> (Pérez-Salinas et al.) loads the same input several times between trainable gates, and shows that even one qubit can then act as a universal classifier.</p>
+  </div>
+
+  <div class="content-section" id="fourier">
+    <h2>3. What a Circuit Can Learn</h2>
+    <p><a href="https://arxiv.org/abs/2008.08605" target="_blank" rel="noopener">Schuld, Sweke &amp; Meyer</a> showed that these models are partial Fourier series in the input:</p>
+    <div class="math-block">
+      $$f_\theta(x) = \sum_{\omega\in\Omega} c_\omega(\theta)\,e^{i\omega x}$$
+    </div>
+    <div class="math-label">Eq. (3) — The encoding gates fix the available frequencies $\Omega$; the trainable gates only set the coefficients $c_\omega$</div>
+    <div class="callout">
+      <strong>In practice:</strong> adding trainable layers does not add new frequencies. Repeating the encoding does, which is why data re-uploading helps.
+    </div>
+    <p>On capacity, <a href="https://arxiv.org/abs/2011.00027" target="_blank" rel="noopener">Abbas et al.</a> found that some quantum networks reach a higher effective dimension than comparable classical ones. <a href="https://arxiv.org/abs/2111.05292" target="_blank" rel="noopener">Caro et al.</a> bounded the generalisation error by about $\sqrt{T/N}$ for $T$ trainable gates and $N$ training samples, so modest circuits need modest data.</p>
+  </div>
+
+  <div class="content-section" id="gradients">
+    <h2>4. Getting Gradients Out</h2>
+    <p>Backpropagation cannot look inside a real quantum device. For common gates, the exact gradient comes from running the same circuit twice with one angle shifted (<a href="https://arxiv.org/abs/1803.00745" target="_blank" rel="noopener">Mitarai et al.</a>; <a href="https://arxiv.org/abs/1811.11184" target="_blank" rel="noopener">Schuld et al.</a>):</p>
+    <div class="math-block">
+      $$\frac{\partial f}{\partial\theta_k} = \frac{1}{2}\left[f\!\left(\theta_k+\tfrac{\pi}{2}\right) - f\!\left(\theta_k-\tfrac{\pi}{2}\right)\right]$$
+    </div>
+    <div class="math-label">Eq. (4) — Parameter-shift rule for gates such as $R_X$, $R_Y$ and $R_Z$</div>
+    <p>The price is two circuit evaluations per parameter, each repeated for many shots. <a href="https://arxiv.org/abs/1811.04968" target="_blank" rel="noopener">PennyLane</a> packaged this so circuits can sit inside PyTorch, TensorFlow or JAX models, and many of the recent papers listed here use it.</p>
+  </div>
+
+  <div class="content-section" id="kernels">
+    <h2>5. The Kernel View</h2>
+    <p>Encoding data into a quantum state is also a feature map. <a href="https://arxiv.org/abs/1803.07128" target="_blank" rel="noopener">Schuld &amp; Killoran</a> and <a href="https://arxiv.org/abs/1804.11326" target="_blank" rel="noopener">Havlíček et al.</a> used this to build kernels a classical SVM can use, and the second paper ran it on superconducting hardware:</p>
+    <div class="math-block">
+      $$k(x,x') = \left|\langle\phi(x)|\phi(x')\rangle\right|^2$$
+    </div>
+    <div class="math-label">Eq. (5) — Similarity of two inputs as the overlap of their quantum states</div>
+    <p>The same overlap returns in 2026 as a self-supervised loss in <a href="jepa-dino-mamba.html#jepa">HQ-JEPA</a>. A caution comes from <a href="https://arxiv.org/abs/2208.11060" target="_blank" rel="noopener">Thanasilp et al.</a>: with random or very expressive circuits, kernel values become nearly identical as qubits are added.</p>
+  </div>
+
+  <div class="content-section" id="architectures">
+    <h2>6. Deep Learning Architectures, Made Quantum</h2>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)"><th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Classical idea</th><th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Quantum version</th><th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Autoencoder</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1612.02806" target="_blank" rel="noopener">Quantum autoencoder</a> (2016)</td><td style="padding:.6rem .8rem">Compresses quantum states into fewer qubits</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Convolutional network</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1810.03787" target="_blank" rel="noopener">QCNN</a> (2018), <a href="https://arxiv.org/abs/1904.04767" target="_blank" rel="noopener">quanvolution</a> (2019)</td><td style="padding:.6rem .8rem">Local circuits with pooling by measurement; random circuits as image filters</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>GAN</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1804.09139" target="_blank" rel="noopener">Lloyd &amp; Weedbrook</a>, <a href="https://arxiv.org/abs/1804.08641" target="_blank" rel="noopener">Dallaire-Demers &amp; Killoran</a> (2018)</td><td style="padding:.6rem .8rem">Generator and discriminator can both be circuits; <a href="https://arxiv.org/abs/2010.06201" target="_blank" rel="noopener">digit images on hardware</a> followed in 2020</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Boltzmann machine</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1601.02036" target="_blank" rel="noopener">Quantum Boltzmann machine</a> (2016)</td><td style="padding:.6rem .8rem">Adds a transverse field to the classical energy model</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Transfer learning</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1912.08278" target="_blank" rel="noopener">Mari et al.</a> (2019)</td><td style="padding:.6rem .8rem">A frozen pre-trained network followed by a small circuit</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>RNN and LSTM</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/2006.14619" target="_blank" rel="noopener">Recurrent QNN</a>, <a href="https://arxiv.org/abs/2009.01783" target="_blank" rel="noopener">QLSTM</a> (2020)</td><td style="padding:.6rem .8rem">Circuits inside the recurrent cell</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Graph network</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1909.12264" target="_blank" rel="noopener">Quantum graph neural networks</a> (2019)</td><td style="padding:.6rem .8rem">Circuit layout follows the graph</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Deep reinforcement learning</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/1907.00397" target="_blank" rel="noopener">Chen et al.</a> (2019)</td><td style="padding:.6rem .8rem">A circuit stands in for the deep Q-network</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Self-supervised learning</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/2103.14653" target="_blank" rel="noopener">Jaderberg et al.</a> (2021)</td><td style="padding:.6rem .8rem">A circuit inside contrastive learning of image features</td></tr>
+        <tr><td style="padding:.6rem .8rem"><strong>Transformer</strong></td><td style="padding:.6rem .8rem"><a href="https://arxiv.org/abs/2504.03192" target="_blank" rel="noopener">Survey of quantum transformers</a> (2025)</td><td style="padding:.6rem .8rem">See also our pages on <a href="hybrid-transformers.html">language</a> and <a href="qvit-cherrat-2024.html">vision</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:1rem">Most of these use qubits. <a href="https://arxiv.org/abs/1806.06871" target="_blank" rel="noopener">Continuous-variable networks</a> (Killoran et al.) use modes of light instead, where non-Gaussian gates supply the nonlinearity.</p>
+  </div>
+
+  <div class="content-section" id="limits">
+    <h2>7. Limits Worth Knowing</h2>
+    <div class="callout callout-warn"><strong>Barren plateaus:</strong> <a href="https://arxiv.org/abs/1803.11173" target="_blank" rel="noopener">McClean et al.</a> showed that in random circuits, the chance of a usable gradient shrinks exponentially with the number of qubits. See <a href="barren-plateaus-dla.html">our explainer</a>.</div>
+    <div class="callout callout-warn"><strong>Avoiding them may cost the advantage:</strong> <a href="https://arxiv.org/abs/2312.09121" target="_blank" rel="noopener">Cerezo et al.</a> collect evidence that many circuits free of barren plateaus can also be simulated classically, once some data has been gathered from a quantum device.</div>
+    <div class="callout callout-warn"><strong>Data helps classical models too:</strong> <a href="https://arxiv.org/abs/2011.01938" target="_blank" rel="noopener">Huang et al.</a> showed that with training data, classical models can compete with quantum ones even on some problems that are hard to compute classically.</div>
+    <div class="callout callout-warn"><strong>Baselines decide the story:</strong> <a href="https://arxiv.org/abs/2403.07059" target="_blank" rel="noopener">Bowles, Ahmed &amp; Schuld</a> tested 12 popular quantum models on 160 datasets. Standard classical models did better overall, and removing entanglement often changed little or helped.</div>
+  </div>
+
+  <div class="content-section" id="code">
+    <h2>8. A Hybrid Model You Can Run</h2>
+    <p>This trains a small network on two interleaved half-moons, once with a 4-qubit circuit in the middle and once with a classical layer in the <em>same place</em>. It needs only <code>pennylane</code> and <code>torch</code>.</p>
+<pre style="overflow-x:auto"><code>import pennylane as qml
+import torch
+from torch import nn
+
+n_qubits, n_layers = 4, 2
+dev = qml.device(&quot;default.qubit&quot;, wires=n_qubits)
+
+@qml.qnode(dev, interface=&quot;torch&quot;)
+def circuit(inputs, weights):
+    qml.AngleEmbedding(inputs, wires=range(n_qubits))          # data in
+    qml.StronglyEntanglingLayers(weights, wires=range(n_qubits))  # trained
+    return [qml.expval(qml.PauliZ(i)) for i in range(n_qubits)]   # data out
+
+def two_moons(n):
+    y = torch.randint(0, 2, (n,))
+    t = torch.rand(n) * torch.pi
+    x = torch.where(y == 0, torch.cos(t), 1 - torch.cos(t))
+    z = torch.where(y == 0, torch.sin(t), 0.5 - torch.sin(t))
+    return torch.stack([x, z], 1) + 0.2 * torch.randn(n, 2), y
+
+def build(quantum):
+    if quantum:
+        middle = qml.qnn.TorchLayer(circuit, {&quot;weights&quot;: (n_layers, n_qubits, 3)})
+    else:  # classical replacement: same place, same inputs and outputs
+        middle = nn.Sequential(nn.Linear(n_qubits, n_qubits), nn.Tanh())
+    return nn.Sequential(nn.Linear(2, n_qubits), nn.Tanh(), middle,
+                         nn.Linear(n_qubits, 2))
+
+def run(quantum, seed):
+    torch.manual_seed(seed)
+    X, y = two_moons(300)
+    model = build(quantum)
+    opt = torch.optim.Adam(model.parameters(), lr=0.05)
+    for _ in range(60):
+        opt.zero_grad()
+        nn.functional.cross_entropy(model(X[:200]), y[:200]).backward()
+        opt.step()
+    return (model(X[200:]).argmax(1) == y[200:]).float().mean().item()
+
+for name, quantum in [(&quot;quantum&quot;, True), (&quot;classical&quot;, False)]:
+    acc = torch.tensor([run(quantum, s) for s in range(5)])
+    print(f&quot;{name:9s} {acc.mean():.3f} +/- {acc.std():.3f}&quot;)</code></pre>
+    <p>With PennyLane 0.44 and PyTorch 2.10 on a CPU simulator, it took under a minute and gave these test accuracies over five seeds:</p>
+    <div class="highlight-box">
+      <strong>Quantum:</strong> 0.870 ± 0.019 (24 circuit parameters) &nbsp;·&nbsp; <strong>Classical:</strong> 0.906 ± 0.044 (20 parameters)
+    </div>
+    <p style="margin-top:1rem">The gap is within the spread between seeds, so neither model clearly wins. That is the useful habit to take away: replace the circuit with something classical, repeat over seeds, and only then claim a gain.</p>
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:3rem">
+    <h3 style="margin-bottom:1rem;color:var(--primary-l)">Related Papers</h3>
+    <div class="grid-2" style="gap:.75rem">
+      <a class="card" href="jepa-dino-mamba.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-vision">Vision</span></div>
+        <div style="font-weight:600;margin-top:.4rem">JEPA, DINO &amp; Mamba</div>
+        <div style="font-size:.82rem;color:var(--muted)">Where these ideas are being used in 2026</div>
+      </a>
+      <a class="card" href="hybrid-transformers.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-nlp">NLP/LLM</span></div>
+        <div style="font-weight:600;margin-top:.4rem">Quixer · HyQuT · QTHA</div>
+        <div style="font-size:.82rem;color:var(--muted)">The same idea applied to language models</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p><a href="../index.html">← Back to Quantum AI Hub</a> · By <a href="https://rupeshmediboyina.dev/" rel="author">Rupesh Mediboyina</a> · Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

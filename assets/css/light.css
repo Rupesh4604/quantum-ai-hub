@@ -194,6 +194,8 @@ html:not(.dark) .tag-gen    { color: var(--rose);  border-color: rgba(176, 48, 7
 html:not(.dark) .tag-theory { color: var(--amber); border-color: rgba(138, 83, 0, .28);   background: rgba(138, 83, 0, .07); }
 html:not(.dark) .tag-hw     { color: var(--blue);  border-color: rgba(31, 94, 140, .28);  background: rgba(31, 94, 140, .07); }
 html:not(.dark) .tag-hybrid { color: #9A4413;      border-color: rgba(154, 68, 19, .28);  background: rgba(154, 68, 19, .07); }
+html:not(.dark) .tag-eo     { color: #0B5E8A;      border-color: rgba(11, 94, 138, .28);  background: rgba(11, 94, 138, .07); }
+html:not(.dark) .tag-core   { color: #7A5900;      border-color: rgba(122, 89, 0, .28);   background: rgba(122, 89, 0, .07); }
 html:not(.dark) .tag-algo   { color: #8A3A8C;      border-color: rgba(138, 58, 140, .28); background: rgba(138, 58, 140, .07); }
 html:not(.dark) .tag-news   { color: var(--ac);    border-color: rgba(14, 107, 102, .28); background: rgba(14, 107, 102, .07); }
 

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantum JEPA, DINO &amp; Mamba — Hybrid Vision Models | Quantum AI Hub</title>
+  <meta name="description" content="How 2026 papers combine quantum circuits with JEPA, DINO and Mamba models, many for satellite images: where the circuit goes, the reported results, and how fairly each was tested."/>
+  <meta name="author" content="Rupesh Kumar Yadav Mediboyina"/>
+  <link rel="canonical" href="https://quantum.rupeshmediboyina.dev/papers/jepa-dino-mamba.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Quantum AI Hub"/>
+  <meta property="og:title" content="Quantum JEPA, DINO &amp; Mamba — Hybrid Vision Models | Quantum AI Hub"/>
+  <meta property="og:description" content="How 2026 papers combine quantum circuits with JEPA, DINO and Mamba models, many for satellite images: where the circuit goes, the reported results, and how fairly each was tested."/>
+  <meta property="og:url" content="https://quantum.rupeshmediboyina.dev/papers/jepa-dino-mamba.html"/>
+  <meta name="twitter:card" content="summary"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/light.css" />
+  <script>try{if(localStorage.getItem("quantum-ai-hub-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+  <script src="../assets/js/theme.js" defer></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'ams' },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">⬡ Quantum<span>AI</span>Hub</a>
+    <div class="nav-sections">
+      <a href="../index.html">Papers</a>
+      <a href="index.html" class="active">Explainers</a>
+      <a href="../index.html#hardware">Hardware</a>
+      <a href="../index.html#conferences">Conferences</a>
+    </div>
+    <div class="nav-papers">
+          <a href="foundations.html">Foundations</a>
+          <span class="nav-sep">·</span>
+          <a href="jepa-dino-mamba.html" class="active">JEPA / Mamba</a>
+          <span class="nav-sep">·</span>
+          <a href="qvit-cherrat-2024.html">QViT</a>
+          <span class="nav-sep">·</span>
+          <a href="barren-plateaus-dla.html">Barren Plateaus</a>
+          <span class="nav-sep">·</span>
+          <a href="hybrid-transformers.html">Transformers</a>
+          <span class="nav-sep">·</span>
+          <a href="quddpm.html">Diffusion</a>
+    </div>
+    <div class="nav-search" title="Press / to search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search…" readonly/>
+      <span class="nav-kbd">/</span>
+    </div>
+  </div>
+</nav>
+<div id="search-overlay">
+  <div class="search-box">
+    <input id="search-input" class="search-input" type="text" placeholder="Search papers…"/>
+    <div id="search-results" class="search-results"></div>
+    <div class="search-hint">↵ open · Esc close</div>
+  </div>
+</div>
+
+<div class="container-narrow">
+  <div style="padding-top:2rem">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span class="breadcrumb-sep">/</span>
+      <a href="index.html">Explainers</a><span class="breadcrumb-sep">/</span>
+      <span>JEPA, DINO and Mamba</span>
+    </div>
+  </div>
+
+  <div class="paper-page-header">
+    <div class="paper-page-meta">
+      <span class="paper-year">2026</span>
+      <span class="tag tag-vision">Vision</span>
+      <span class="tag tag-eo">Earth Observation</span>
+      <span class="tag tag-hybrid">Hybrid Q-C</span>
+    </div>
+    <h1 class="paper-page-title">Quantum Circuits Meet JEPA, DINO and Mamba</h1>
+    <div class="paper-page-authors">Ten hybrid quantum-classical papers from 2026, compared by where the circuit sits and how it was tested</div>
+    <div class="paper-page-venue">
+      Context: <a href="https://arxiv.org/abs/2612.32658" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2612.32658</a>, a review of 101 quantum studies in remote sensing (Hossain et al., Dec 2026)
+    </div>
+  </div>
+
+  <div class="toc">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#overview">Where the Circuit Goes</a></li>
+      <li><a href="#jepa">JEPA: Similarity Losses and Samplers</a></li>
+      <li><a href="#dino">DINO: Quantum Modules on Frozen Features</a></li>
+      <li><a href="#mamba">Mamba and State-Space Models</a></li>
+      <li><a href="#encoders">Per-Band Circuits and Bottlenecks</a></li>
+      <li><a href="#evidence">What the Evidence Shows</a></li>
+      <li><a href="#open">Open Questions</a></li>
+    </ol>
+  </div>
+
+  <div class="content-section" id="overview">
+    <h2>1. Where the Circuit Goes</h2>
+    <p>None of these models is fully quantum. A classical network does most of the work, and a small circuit is inserted at one point:</p>
+    <div class="arch-diagram">
+<pre>
+image ─→ [classical encoder] ─→ compressed features ─→ [head / decoder] ─→ output
+             ▲                        ▲                       ▲
+             │                        │                       │
+   per-band circuits           bottleneck, skip           adapter or
+   QMC-Net                     HQ-UNet, HQF-Net           global head
+                                                          Quantum-MambaVision
+
+training only:   similarity loss between two latents      HQ-JEPA
+sampling:        circuit draws the latent action          Quantum-JEPA, HN-JEPA
+memory:          the hidden state is a quantum state      QLAM
+</pre>
+    </div>
+    <div class="callout">
+      <strong>The question to ask of each paper:</strong> was the circuit <em>replaced</em> by a classical module of similar size, or only <em>removed</em>? Removing it also removes capacity, so a drop in accuracy does not show that being quantum helped.
+    </div>
+  </div>
+
+  <div class="content-section" id="jepa">
+    <h2>2. JEPA: Similarity Losses and Samplers</h2>
+    <p>A joint-embedding predictive architecture (JEPA) hides part of the input and predicts its <em>representation</em> rather than its pixels. Circuits have been added in two different roles.</p>
+
+    <h3>HQ-JEPA: a quantum similarity loss</h3>
+    <p><a href="https://arxiv.org/abs/2605.31068" target="_blank" rel="noopener">HQ-JEPA</a> (Hossain, Patel, Singh, Banerjee) pretrains on paired Sentinel-1 radar and Sentinel-2 optical images with four losses:</p>
+    <div class="math-block">
+      $$\mathcal{L} = \lambda_t\mathcal{L}_{\text{token}} + \lambda_c\mathcal{L}_{\text{cross}} + \lambda_s\mathcal{L}_{\text{sigreg}} + \lambda_q\mathcal{L}_{\text{fqs}}$$
+    </div>
+    <div class="math-label">Eq. (1) — Masked prediction, radar–optical alignment, latent regularisation and quantum similarity</div>
+    <p>The last term encodes the student and teacher summaries as two 5-qubit states and compares them with a SWAP test, using one extra qubit $a$:</p>
+    <div class="math-block">
+      $$\mathcal{L}_{\text{fqs}} = 1 - \frac{1+\langle Z_a\rangle}{2}, \qquad \langle Z_a\rangle = |\langle\psi_{\text{student}}|\psi_{\text{teacher}}\rangle|^2$$
+    </div>
+    <div class="math-label">Eq. (2) — In an ideal SWAP test $\langle Z_a\rangle$ is already the overlap, so this loss is half the infidelity: same optimum, smaller scale</div>
+    <p>Two details are easy to miss. The circuit compares <strong>optical with optical</strong>; a classical loss does the radar–optical alignment. And it is used <strong>only in pretraining</strong>, so the final encoder is fully classical and costs nothing extra to run.</p>
+    <p><strong>Reported result:</strong> adding the quantum loss to the other three raises BigEarthNet F1 from 54.72 to 56.53 with a frozen encoder, and from 68.58 to 69.93 with fine-tuning. The loss was not compared with a classical similarity such as cosine or RBF.</p>
+
+    <h3>Quantum-JEPA: sampling possible futures</h3>
+    <p><a href="https://arxiv.org/abs/2610.27921" target="_blank" rel="noopener">Quantum-JEPA</a> (Liu, Liu, Wu) is a world model. One scene can have several plausible futures, so a circuit is measured to draw a binary latent action, and a shared predictor turns each draw into a different future:</p>
+    <div class="math-block">
+      $$p_\theta(z\,|\,s_x) = \left|\langle z|\,U_\theta(s_x)\,|0\rangle^{\otimes n}\right|^2$$
+    </div>
+    <div class="math-label">Eq. (3) — Born-rule prior: the probability of action bits $z$ given the observed context $s_x$</div>
+    <p>It includes classical priors inside the same framework and runs inference on a real quantum processor. The authors state that the quantum priors do not consistently outperform strong classical methods; their case is competitive quality with few parameters.</p>
+
+    <h3>HN-JEPA: no trained circuit</h3>
+    <p><a href="https://arxiv.org/abs/2612.27936" target="_blank" rel="noopener">Hamiltonian-Native JEPA</a> (Guo, Huo, Pan) avoids training a circuit, and with it barren plateaus. A classical encoder sets the fields and couplings of an Ising Hamiltonian, and a fixed quantum evolution samples from it:</p>
+    <div class="math-block">
+      $$H(s_x) = \sum_i h_i(s_x)Z_i + \sum_{i&lt;j} J_{ij}(s_x)Z_iZ_j + \Gamma\sum_i X_i$$
+    </div>
+    <div class="math-label">Eq. (4) — All learning is in the classical functions $h_i$ and $J_{ij}$</div>
+    <p>On synthetic data the sampler <em>matches</em> an ideal classical Gibbs sampler of the same Hamiltonian. Its behaviour was also tested on an IBM processor.</p>
+  </div>
+
+  <div class="content-section" id="dino">
+    <h2>3. DINO: Quantum Modules on Frozen Features</h2>
+    <p>We found no paper, as of December 2026, that places a circuit inside DINO's self-distillation training. The closest work uses a finished DINO model as a frozen feature extractor.</p>
+    <p><a href="https://arxiv.org/abs/2604.06715" target="_blank" rel="noopener">HQF-Net</a> (Hossain, Patel, Gole, Singh, Banerjee; CVPR Workshops 2026) segments land cover. Frozen DINOv3 ViT-L/16 features guide a U-Net, with circuits on the skip connections (QSkip) and three quantum "experts" at the 16-qubit bottleneck (QMoE): local, global and diagonal.</p>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Variant on LandCover.ai</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">mIoU</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem">U-Net + DINOv3, added features</td><td style="padding:.6rem .8rem">0.752</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem">+ deformable cross-attention fusion (classical)</td><td style="padding:.6rem .8rem">0.782</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem">+ QSkip</td><td style="padding:.6rem .8rem">0.839</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem">+ QMoE</td><td style="padding:.6rem .8rem">0.843</td></tr>
+        <tr><td style="padding:.6rem .8rem"><strong>+ both (HQF-Net)</strong></td><td style="padding:.6rem .8rem"><strong>0.857</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:1rem">The gain from the quantum modules is large, but they were only removed, not replaced with classical skip and expert blocks of similar size. All runs were simulated.</p>
+  </div>
+
+  <div class="content-section" id="mamba">
+    <h2>4. Mamba and State-Space Models</h2>
+    <p>State-space models such as Mamba read a sequence in linear time by updating a hidden state:</p>
+    <div class="math-block">
+      $$h_t = A\,h_{t-1} + B\,x_t, \qquad y_t = C\,h_t$$
+    </div>
+    <div class="math-label">Eq. (5) — Discrete state-space update; Mamba makes the update depend on the input</div>
+
+    <h3>A small circuit beside a classical Mamba</h3>
+    <p><a href="https://arxiv.org/abs/2605.16404" target="_blank" rel="noopener">Hybrid Quantum-MambaVision</a> (Sahoo et al.) adds a 4-qubit adapter to a MambaVision backbone for wafer defects. Against the classical Mamba, mAP moves from 0.9960 to 0.9973. Worst-case calibration error improves from 0.660 to 0.555, while average calibration error is level (0.040 against 0.041).</p>
+    <p><a href="https://arxiv.org/abs/2606.17222" target="_blank" rel="noopener">BiSpectral Mamba</a> (Khan, Atoofian, Ahmed) maps crops from hyperspectral drone images with a 4-qubit global head. Removing the circuit lowers accuracy from 84.83% to 83.51%. Removing Mamba costs far more (79.50%), and switching to a simpler loss gives a higher score than the full model (85.24%).</p>
+
+    <h3>The memory itself as a quantum state</h3>
+    <p><a href="https://arxiv.org/abs/2605.13833" target="_blank" rel="noopener">QLAM</a> (Nguyen, Pandey, Luu) goes further and replaces the hidden vector with a quantum state updated by input-dependent circuits:</p>
+    <div class="math-block">
+      $$|h_t\rangle = U_\theta(x_t)\,|h_{t-1}\rangle$$
+    </div>
+    <div class="math-label">Eq. (6) — Simplified form of the quantum memory update</div>
+    <p>On images read pixel by pixel it reports 92.6% on MNIST, 81.4% on Fashion-MNIST and 53.6% on CIFAR-10, against 91.2%, 79.6% and 51.8% for a classical state-space model of comparable size, each over 10 folds. The circuits were simulated.</p>
+    <p><a href="https://arxiv.org/abs/2612.26402" target="_blank" rel="noopener">Quantum HiPPO</a> (Ebrahimi) takes the theoretical route: it casts the memory equation behind these models as a quantum linear-dynamics problem and counts the resources, including readout limits. It is marked as a draft.</p>
+  </div>
+
+  <div class="content-section" id="encoders">
+    <h2>5. Per-Band Circuits and Bottlenecks</h2>
+    <p><a href="https://arxiv.org/abs/2604.11817" target="_blank" rel="noopener">QMC-Net</a> (Hossain, Patel, Banerjee) measures the entropy, variance, spectral flatness and edge density of each satellite band, then picks a circuit to suit it. This is a useful comparison because the alternatives are also quantum: matched circuits reach 93.80% on EuroSAT, against 92.04% for the best single circuit used on every band. The version with no circuits scores 84.54%.</p>
+    <p><a href="https://arxiv.org/abs/2604.27206" target="_blank" rel="noopener">HQ-UNet</a> (Hossain, Patel, Vanani, Banerjee) puts a 16-qubit convolution-style circuit at a U-Net bottleneck. It reports 0.805 mIoU on LandCover.ai against 0.645 for a plain U-Net. Ablations are left for future work.</p>
+  </div>
+
+  <div class="content-section" id="evidence">
+    <h2>6. What the Evidence Shows</h2>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Paper</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Circuit's job</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Main control</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>HQ-JEPA</strong></td><td style="padding:.6rem .8rem">Training loss</td><td style="padding:.6rem .8rem">Removed</td><td style="padding:.6rem .8rem">Better with it</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Quantum-JEPA</strong></td><td style="padding:.6rem .8rem">Sampler</td><td style="padding:.6rem .8rem">Classical priors</td><td style="padding:.6rem .8rem">Not consistently better</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>HN-JEPA</strong></td><td style="padding:.6rem .8rem">Sampler</td><td style="padding:.6rem .8rem">Ideal classical sampler</td><td style="padding:.6rem .8rem">Level</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>HQF-Net</strong></td><td style="padding:.6rem .8rem">Skips and bottleneck</td><td style="padding:.6rem .8rem">Removed</td><td style="padding:.6rem .8rem">Better with it</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>HQ-UNet</strong></td><td style="padding:.6rem .8rem">Bottleneck</td><td style="padding:.6rem .8rem">Other published models</td><td style="padding:.6rem .8rem">Better</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>QMC-Net</strong></td><td style="padding:.6rem .8rem">Per-band features</td><td style="padding:.6rem .8rem">Removed; other circuits</td><td style="padding:.6rem .8rem">Better</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Quantum-MambaVision</strong></td><td style="padding:.6rem .8rem">Adapter</td><td style="padding:.6rem .8rem">Classical Mamba</td><td style="padding:.6rem .8rem">Slightly better, mixed calibration</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>BiSpectral Mamba</strong></td><td style="padding:.6rem .8rem">Global head</td><td style="padding:.6rem .8rem">Removed</td><td style="padding:.6rem .8rem">1.3 points better with it</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>QLAM</strong></td><td style="padding:.6rem .8rem">Memory state</td><td style="padding:.6rem .8rem">Models of similar size</td><td style="padding:.6rem .8rem">1.4–1.8 points above the SSM</td></tr>
+        <tr><td style="padding:.6rem .8rem"><strong>Hybrid ViT study</strong></td><td style="padding:.6rem .8rem">Linear layers</td><td style="padding:.6rem .8rem">Same-architecture classical, 30 runs</td><td style="padding:.6rem .8rem">Level</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout callout-warn" style="margin-top:1rem"><strong>The strictest test found no gain:</strong> <a href="https://arxiv.org/abs/2612.38891" target="_blank" rel="noopener">Ribes-García et al.</a> compared every hybrid vision transformer with a matching classical one over 30 runs on three medical datasets. Shallow circuits matched the classical layer in almost every setting and never significantly beat it. Circuits with nothing to train did almost as well, and entanglement brought no measurable benefit.</div>
+    <div class="callout callout-warn"><strong>The wider field looks similar:</strong> of 83 remote sensing studies read in full by <a href="https://arxiv.org/abs/2612.32658" target="_blank" rel="noopener">Hossain et al.</a>, 41 swap the circuit for a classical part in the same place. Of those, 19 favour quantum, 12 are comparable, eight are mixed and two favour classical. None shows quantum advantage.</div>
+    <div class="callout callout-warn"><strong>Hardware time matters:</strong> the same review estimates one pass over a Sentinel-2 tile at about 50 minutes on compressed features and 140 days with a circuit per pixel, assuming 1,000 shots per evaluation and 10,000 shots per second.</div>
+  </div>
+
+  <div class="content-section" id="open">
+    <h2>7. Open Questions</h2>
+    <div class="highlight-box">
+      <p>· <strong>Is a quantum similarity better than a classical one?</strong> HQ-JEPA's loss could be swapped for cosine, RBF, CKA or a small learned similarity, with everything else fixed.</p>
+      <p>· <strong>Can a circuit compare two sensors directly?</strong> The review found no study that fuses different sensors inside a circuit, and proposes a radar–optical flood-mapping benchmark to test it.</p>
+      <p>· <strong>Would a quantum similarity help self-distillation?</strong> DINO-style training compares student and teacher at every step, which makes it a natural place to try.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="margin-bottom:3rem">
+    <h3 style="margin-bottom:1rem;color:var(--primary-l)">Related Papers</h3>
+    <div class="grid-2" style="gap:.75rem">
+      <a class="card" href="qvit-cherrat-2024.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-vision">Vision</span></div>
+        <div style="font-weight:600;margin-top:.4rem">Quantum Vision Transformers</div>
+        <div style="font-size:.82rem;color:var(--muted)">Quantum layers for image classification</div>
+      </a>
+      <a class="card" href="hybrid-transformers.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-nlp">NLP/LLM</span></div>
+        <div style="font-weight:600;margin-top:.4rem">Quixer · HyQuT · QTHA</div>
+        <div style="font-size:.82rem;color:var(--muted)">The same idea applied to language models</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p><a href="../index.html">← Back to Quantum AI Hub</a> · By <a href="https://rupeshmediboyina.dev/" rel="author">Rupesh Mediboyina</a> · Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

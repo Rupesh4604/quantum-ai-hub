@@ -23,9 +23,9 @@
     <text x="0" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="19" fill="#8b9ab5">papers, architectures, hardware, and theory.</text>
 
     <g transform="translate(0 196)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#7c5cfc">
-      <text x="0" y="0">20+ papers</text>
+      <text x="0" y="0">60+ papers</text>
       <text x="118" y="0" fill="#3a4a6b">·</text>
-      <text x="136" y="0">6 deep-dive analyses</text>
+      <text x="136" y="0">8 in-depth explainers</text>
       <text x="330" y="0" fill="#3a4a6b">·</text>
       <text x="348" y="0">2009 → 2026</text>
       <text x="470" y="0" fill="#3a4a6b">·</text>
@@ -84,7 +84,7 @@
 
       <circle cx="406" cy="228" r="4" fill="#4ade80"/>
       <text x="406" y="252" text-anchor="middle">2026</text>
-      <text x="406" y="212" text-anchor="middle" fill="#5a6a8a">FTQML</text>
+      <text x="406" y="212" text-anchor="middle" fill="#5a6a8a">Hybrid QDL</text>
     </g>
   </g>
 </svg>

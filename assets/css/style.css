@@ -76,6 +76,9 @@ pre code { background: none; padding: 0; color: var(--text); font-size: .85em; }
 .container-wide { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; }
 .container-narrow { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
 
+html { scroll-padding-top: 64px; }
+.year-more[hidden] { display: none; }
+
 /* ---- Navigation ---- */
 nav {
   position: sticky; top: 0; z-index: 100;
@@ -129,9 +132,11 @@ nav {
   display: flex; align-items: center; gap: 0;
   padding: 0 .5rem;
   flex: 1;
-  overflow: hidden;
+  overflow-x: auto; scrollbar-width: none;
 }
+.nav-papers::-webkit-scrollbar { display: none; }
 .nav-papers a {
+  flex-shrink: 0;
   color: var(--muted);
   padding: 0 .55rem;
   height: 48px; line-height: 48px;
@@ -140,6 +145,10 @@ nav {
   white-space: nowrap;
 }
 .nav-papers a:hover, .nav-papers a.active { color: var(--primary-l); }
+
+/* Fade the edge so it is clear the strip scrolls */
+.nav-papers::after { content: ""; flex: 0 0 40px; }
+.nav-papers { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
 
 /* Separator dot between paper links */
 .nav-sep {
@@ -302,6 +311,8 @@ section { padding: 3.5rem 0; }
 .tag-theory { color: #fbbf24; border-color: rgba(251,191,36,.35);  background: rgba(251,191,36,.08); }
 .tag-hw     { color: #22d3ee; border-color: rgba(34,211,238,.35);  background: rgba(34,211,238,.08); }
 .tag-hybrid { color: #fb923c; border-color: rgba(251,146,60,.35);  background: rgba(251,146,60,.08); }
+.tag-eo     { color: #38bdf8; border-color: rgba(56,189,248,.35);  background: rgba(56,189,248,.08); }
+.tag-core   { color: #facc15; border-color: rgba(250,204,21,.35);  background: rgba(250,204,21,.08); }
 .tag-algo   { color: #e879f9; border-color: rgba(232,121,249,.35); background: rgba(232,121,249,.08); }
 .tag-news   { color: #4ade80; border-color: rgba(74,222,128,.35);  background: rgba(74,222,128,.08); }
 
@@ -320,8 +331,8 @@ section { padding: 3.5rem 0; }
   cursor: pointer; border: none;
   font-family: 'IBM Plex Mono', monospace;
 }
-.btn-primary { background: var(--primary); color: #fff; }
-.btn-primary:hover { background: var(--primary-l); color: #fff; }
+.btn-primary { background: #6d4cf2; color: #fff; }
+.btn-primary:hover { background: #5b3be0; color: #fff; }
 .btn-ghost { background: var(--card-hov); color: var(--text); border: 1px solid var(--border); }
 .btn-ghost:hover { border-color: var(--primary); color: var(--primary-l); }
 .btn-cyan { background: rgba(34,211,238,.15); color: var(--cyan); border: 1px solid rgba(34,211,238,.3); }
@@ -403,6 +414,11 @@ section { padding: 3.5rem 0; }
 .conf-name { font-weight: 600; color: var(--text); }
 .conf-deadline { color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: .82rem; }
 .conf-date { color: var(--muted); font-size: .82rem; }
+a.conf-name:hover { text-decoration: underline; }
+.conf-table td.conf-date, .conf-table .conf-name { white-space: nowrap; }
+.conf-deadline.is-closed { color: var(--muted); }
+.deadline-state { display: block; font-size: .72rem; font-weight: 600; }
+.milestone-links { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .8rem; font-size: .82rem; }
 
 /* ---- MathJax overrides ---- */
 .mjx-chtml { color: var(--text) !important; }
@@ -609,20 +625,60 @@ footer {
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
 /* ---- Responsive ---- */
+/* Laptops: tighter header so every link fits */
+@media (min-width: 1271px) {
+  .nav-sections { padding: 0 .25rem; }
+  .nav-sections a { padding: 0 .45rem; font-size: .76rem; letter-spacing: 0; }
+  .nav-papers { padding: 0 .25rem; }
+  .nav-papers a { padding: 0 .3rem; font-size: .75rem; }
+  .nav-papers::after { display: none; }
+  .nav-papers { -webkit-mask-image: none; mask-image: none; }
+  .nav-logo { padding-right: .75rem; }
+  .nav-search { margin-left: .4rem; }
+  .nav-search input { width: 64px; }
+}
+/* Very small phones */
+@media (max-width: 360px) {
+  .nav-inner .nav-sections a { font-size: .7rem !important; padding: 0 .1rem !important; }
+  .nav-inner { padding: 0 .75rem; }
+  .nav-inner .nav-search { padding: .28rem .5rem; }
+  .nav-inner .nav-search input { width: 70px; }
+}
+/* Small laptops and tablets: no room for the strip; "Analyses" covers it */
+@media (min-width: 769px) and (max-width: 1270px) { .nav-papers { visibility: hidden; } }
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .hero { padding: 3rem 0 2.5rem; }
   .hero-stats { gap: 1.5rem; }
   .nav-links { display: none; }
   .nav-search input { width: 100px; }
-  /* Two rows: logo + search, then a side-scrolling strip of paper links */
+  /* Two rows: logo and search, then the main sections */
   .nav-inner { flex-wrap: wrap; height: auto; }
-  .nav-logo { height: 48px; border-right: 0; }
-  .nav-sections { display: none; }
+  .nav-logo { height: 48px; border-right: 0; padding-right: .5rem; }
   .nav-search { margin-left: auto; }
-  .nav-papers { order: 3; flex: 0 0 100%; padding: 0; overflow-x: auto; scrollbar-width: none; }
-  .nav-papers::-webkit-scrollbar { display: none; }
-  .nav-papers a, .nav-papers .nav-sep { height: 40px; line-height: 40px; flex-shrink: 0; }
+  .nav-papers { display: none; }
+  .nav-sections { order: 3; flex: 0 0 100%; justify-content: space-between; padding: 0; border-right: 0; border-top: 1px solid var(--border); }
+  .nav-sections a { flex: 1 1 auto; text-align: center; height: 40px; line-height: 40px; padding: 0 .3rem; font-size: .8rem; letter-spacing: 0; }
+  html { scroll-padding-top: 104px; }
+  .search-input { font-size: 16px; } /* stops iPhones zooming in */
+  .search-hint, .nav-kbd { display: none; }
+  .btn { min-height: 40px; display: inline-flex; align-items: center; }
+  .year-more:not([hidden]) { display: flex; justify-content: center; width: 100%; margin-top: 1rem; }
+
+  /* Filters: one side-scrolling row with finger-sized buttons */
+  .filter-bar { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-right: -1.25rem; padding-right: 1.25rem; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-bar .filter-btn { flex-shrink: 0; min-height: 40px; padding: 0 1rem; }
+
+  /* Conferences: each row becomes a card */
+  .conf-table, .conf-table tbody, .conf-table tr, .conf-table td { display: block; }
+  .conf-table thead { display: none; }
+  .conf-table tr { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; margin-bottom: .75rem; }
+  .conf-table td { border: 0; padding: .15rem 0; white-space: normal !important; }
+  .conf-table tr:hover td { background: none !important; }
+  .conf-table .conf-name { font-size: 1.05rem; }
+  .conf-table td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-family: inherit; }
+  .deadline-state { display: inline; margin-left: .5rem; }
 }
 
 /* ---- Animations ---- */

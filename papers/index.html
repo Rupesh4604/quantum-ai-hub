@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Explainers | Quantum AI Hub</title>
+  <meta name="description" content="Every in-depth page on Quantum AI Hub: foundations, vision, language, diffusion, trainability, linear algebra and compositional language models."/>
+  <meta name="author" content="Rupesh Kumar Yadav Mediboyina"/>
+  <link rel="canonical" href="https://quantum.rupeshmediboyina.dev/papers/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Quantum AI Hub"/>
+  <meta property="og:title" content="All Explainers | Quantum AI Hub"/>
+  <meta property="og:description" content="Every in-depth page on Quantum AI Hub: foundations, vision, language, diffusion, trainability, linear algebra and compositional language models."/>
+  <meta property="og:url" content="https://quantum.rupeshmediboyina.dev/papers/"/>
+  <meta name="twitter:card" content="summary"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/light.css" />
+  <script>try{if(localStorage.getItem("quantum-ai-hub-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+  <script src="../assets/js/theme.js" defer></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'ams' },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">⬡ Quantum<span>AI</span>Hub</a>
+    <div class="nav-sections">
+      <a href="../index.html">Papers</a>
+      <a href="index.html" class="active">Explainers</a>
+      <a href="../index.html#hardware">Hardware</a>
+      <a href="../index.html#conferences">Conferences</a>
+    </div>
+    <div class="nav-papers">
+          <a href="foundations.html">Foundations</a>
+          <span class="nav-sep">·</span>
+          <a href="jepa-dino-mamba.html">JEPA / Mamba</a>
+          <span class="nav-sep">·</span>
+          <a href="qvit-cherrat-2024.html">QViT</a>
+          <span class="nav-sep">·</span>
+          <a href="barren-plateaus-dla.html">Barren Plateaus</a>
+          <span class="nav-sep">·</span>
+          <a href="hybrid-transformers.html">Transformers</a>
+          <span class="nav-sep">·</span>
+          <a href="quddpm.html">Diffusion</a>
+    </div>
+    <div class="nav-search" title="Press / to search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search…" readonly/>
+      <span class="nav-kbd">/</span>
+    </div>
+  </div>
+</nav>
+<div id="search-overlay">
+  <div class="search-box">
+    <input id="search-input" class="search-input" type="text" placeholder="Search papers…"/>
+    <div id="search-results" class="search-results"></div>
+    <div class="search-hint">↵ open · Esc close</div>
+  </div>
+</div>
+
+<div class="container-narrow">
+  <div style="padding-top:2rem">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a><span class="breadcrumb-sep">/</span>
+      <span>All explainers</span>
+    </div>
+  </div>
+
+  <div class="paper-page-header">
+    <h1 class="paper-page-title">All Explainers</h1>
+    <div class="paper-page-authors">Eight in-depth pages. For the full list of papers, see the <a href="../index.html#timeline">timeline</a>.</div>
+  </div>
+
+  <div class="content-section">
+    <h2>Start here</h2>
+    <div class="grid-2" style="gap:1rem">
+      <a class="card" href="foundations.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-core">Foundations</span><span class="tag tag-hybrid">Hybrid Q-C</span></div>
+        <div style="font-weight:600;margin-top:.5rem">Foundations of Hybrid Quantum Deep Learning</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Encoding, gradients, kernels, architectures and limits, with a small model you can run.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Models</h2>
+    <div class="grid-2" style="gap:1rem">
+      <a class="card" href="jepa-dino-mamba.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-vision">Vision</span><span class="tag tag-eo">Earth Obs.</span><span class="tag tag-hybrid">Hybrid Q-C</span></div>
+        <div style="font-weight:600;margin-top:.5rem">Quantum Circuits Meet JEPA, DINO and Mamba</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Ten hybrid models from 2026, many for satellite images, and how fairly each was tested.</div>
+      </a>
+      <a class="card" href="qvit-cherrat-2024.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-vision">Vision</span><span class="tag tag-hybrid">Hybrid Q-C</span></div>
+        <div style="font-weight:600;margin-top:.5rem">Quantum Vision Transformers</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Orthogonal quantum layers in place of classical linear layers for image classification.</div>
+      </a>
+      <a class="card" href="hybrid-transformers.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-nlp">NLP/LLM</span><span class="tag tag-hybrid">Hybrid Q-C</span></div>
+        <div style="font-weight:600;margin-top:.5rem">Quixer · HyQuT · QTHA</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Three ways to use circuits in language models: token mixing, a hybrid layer and fine-tuning.</div>
+      </a>
+      <a class="card" href="quddpm.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-gen">Generative</span><span class="tag tag-hybrid">Hybrid Q-C</span></div>
+        <div style="font-weight:600;margin-top:.5rem">QuDDPM and MSQuDDPM</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Diffusion models that generate quantum states, for pure and mixed states.</div>
+      </a>
+      <a class="card" href="discocat-lambeq.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-nlp">NLP/LLM</span><span class="tag tag-theory">Theory</span></div>
+        <div style="font-weight:600;margin-top:.5rem">DisCoCat and lambeq</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Turning the grammar of a sentence into a quantum circuit.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Theory and algorithms</h2>
+    <div class="grid-2" style="gap:1rem">
+      <a class="card" href="barren-plateaus-dla.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-theory">Theory</span></div>
+        <div style="font-weight:600;margin-top:.5rem">Barren Plateaus via Dynamical Lie Algebras</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Why many deep quantum circuits become impossible to train, and what helps.</div>
+      </a>
+      <a class="card" href="hhl-qsvt.html" style="display:block;text-decoration:none;padding:1.2rem;color:inherit">
+        <div class="paper-meta"><span class="tag tag-algo">Algorithms</span><span class="tag tag-theory">Theory</span></div>
+        <div style="font-weight:600;margin-top:.5rem">HHL and QSVT</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-top:.3rem">Quantum linear algebra, from the 2009 algorithm to the framework that unifies it.</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p><a href="../index.html">← Back to Quantum AI Hub</a> · By <a href="https://rupeshmediboyina.dev/" rel="author">Rupesh Mediboyina</a> · Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
