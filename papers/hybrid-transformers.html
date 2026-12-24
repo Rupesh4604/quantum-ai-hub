@@ -4,13 +4,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Quixer · HyQuT · QTHA — Quantum Transformers | Quantum AI Hub</title>
-  <meta name="description" content="Hybrid quantum transformers for language: Quixer, HyQuT, and QTHA architectures with circuits, equations, and comparisons."/>
+  <meta name="description" content="Quantum circuits in language models: Quixer token mixing, HyQuT hybrid layers and QTHA fine-tuning, with circuits, equations and a comparison."/>
   <meta name="author" content="Rupesh Kumar Yadav Mediboyina"/>
   <link rel="canonical" href="https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html"/>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="Quantum AI Hub"/>
   <meta property="og:title" content="Quixer · HyQuT · QTHA — Quantum Transformers | Quantum AI Hub"/>
-  <meta property="og:description" content="Hybrid quantum transformers for language: Quixer, HyQuT, and QTHA architectures with circuits, equations, and comparisons."/>
+  <meta property="og:description" content="Quantum circuits in language models: Quixer token mixing, HyQuT hybrid layers and QTHA fine-tuning, with circuits, equations and a comparison."/>
   <meta property="og:url" content="https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html"/>
   <meta name="twitter:card" content="summary"/>
 
@@ -78,275 +78,225 @@
 
   <div class="paper-page-header">
     <div class="paper-page-meta">
-      <span class="paper-year">2024</span>
+      <span class="paper-year">2024–2025</span>
       <span class="tag tag-nlp">NLP/LLM</span>
       <span class="tag tag-hybrid">Hybrid Q-C</span>
     </div>
-    <h1 class="paper-page-title">Quantum Transformers for Language: Quixer · HyQuT · QTHA</h1>
-    <div class="paper-page-authors">Khatri, Matos, Coopmans et al. (Quixer, 2024); Kong et al. (HyQuT, 2025)</div>
+    <h1 class="paper-page-title">Quantum Circuits in Language Models: Quixer · HyQuT · QTHA</h1>
+    <div class="paper-page-authors">Khatri, Matos, Coopmans, Clark (Quixer, 2024); Kong et al. (HyQuT, 2025); Kong, Li, Chen et al. (QTHA, 2025)</div>
     <div class="paper-page-venue">
-      Quixer: <a href="https://arxiv.org/abs/2406.04305" target="_blank" style="color:var(--cyan)">arXiv:2406.04305</a> (Jun 2024) ·
-      HyQuT: <a href="https://arxiv.org/abs/2511.10653" target="_blank" style="color:var(--cyan)">arXiv:2511.10653</a> (Nov 2025)
+      Quixer: <a href="https://arxiv.org/abs/2406.04305" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2406.04305</a> (Jun 2024) ·
+      HyQuT: <a href="https://arxiv.org/abs/2511.10653" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2511.10653</a> (Nov 2025) ·
+      QTHA: <a href="https://arxiv.org/abs/2503.12790" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2503.12790</a> (Mar 2025)
     </div>
   </div>
 
   <div class="toc">
     <h4>Contents</h4>
     <ol>
-      <li><a href="#landscape">Landscape of Quantum Transformers</a></li>
-      <li><a href="#quixer">Quixer: Full Quantum Self-Attention</a></li>
-      <li><a href="#hyqut">HyQuT: Hybrid Q/K Classical, Quantum V</a></li>
-      <li><a href="#qtha">QTHA: Token-based Hybrid Attention</a></li>
-      <li><a href="#comparison">Architecture Comparison</a></li>
-      <li><a href="#bottlenecks">NISQ Bottlenecks &amp; Outlook</a></li>
+      <li><a href="#landscape">Three Places to Put a Circuit</a></li>
+      <li><a href="#quixer">Quixer: Token Mixing with LCU and QSVT</a></li>
+      <li><a href="#hyqut">HyQuT: A Circuit Inside a Linear Layer</a></li>
+      <li><a href="#qtha">QTHA: Quantum Tensor Hybrid Adaptation</a></li>
+      <li><a href="#comparison">Comparison</a></li>
+      <li><a href="#bottlenecks">Limits &amp; Outlook</a></li>
     </ol>
   </div>
 
   <div class="content-section" id="landscape">
-    <h2>1. Landscape of Quantum Transformers</h2>
-    <p>
-      The Transformer architecture dominates NLP and vision. Its core operation — multi-head self-attention — involves
-      $O(n^2 d)$ complexity for sequence length $n$ and dimension $d$. Quantum approaches aim to reduce this via:
-      (a) quantum amplitude encoding of embeddings, (b) quantum inner product estimation for attention scores,
-      and (c) quantum projection for key/query/value matrices.
-    </p>
+    <h2>1. Three Places to Put a Circuit</h2>
+    <p>These papers all bring quantum circuits to language models, but at different points:</p>
     <div class="callout">
-      <strong>Three strategies:</strong>
-      <br/>· <strong>Full quantum</strong> (Quixer): attention computed via quantum inner product estimation
-      <br/>· <strong>Partial hybrid</strong> (HyQuT): classical attention scores, quantum value projection
-      <br/>· <strong>Token-level hybrid</strong> (QTHA): per-token quantum circuits for compatibility
+      · <strong>Replace attention</strong> (Quixer): a new token-mixing step built from quantum primitives
+      <br/>· <strong>Replace a projection</strong> (HyQuT): a small circuit stands in for one linear layer of a Transformer
+      <br/>· <strong>Replace the adapter</strong> (QTHA): a circuit and a tensor network fine-tune a frozen classical LLM
     </div>
   </div>
 
   <div class="content-section" id="quixer">
-    <h2>2. Quixer: Full Quantum Self-Attention</h2>
+    <h2>2. Quixer: Token Mixing with LCU and QSVT</h2>
     <p>
-      Quixer (Khatri, Matos, Coopmans et al., 2024) implements a fully quantum self-attention mechanism using
-      Linear Combination of Unitaries (LCU) and QSVT primitives to realise attention as a quantum operation.
-      It is the first quantum transformer applied to a practical language modelling task (Penn Treebank).
+      Quixer (<em>quantum mixer</em>) does not reproduce dot-product attention. It encodes every token as a unitary, prepares a weighted sum of those unitaries,
+      and applies a trainable polynomial to the sum. The authors report the first quantum transformer results on a practical language-modelling task (Penn Treebank).
     </p>
 
-    <h3>Quantum State Preparation</h3>
-    <p>Token embeddings $\mathbf{x}_1, \ldots, \mathbf{x}_n \in \mathbb{R}^d$ are loaded as quantum states:</p>
-    <div class="math-block">
-      $$|\mathbf{x}_i\rangle = \sum_{j=1}^{d} x_{ij} |j\rangle \quad \text{(amplitude encoding)}$$
-    </div>
-    <div class="math-label">Eq. (1) — Token embeddings as quantum amplitudes</div>
+    <h3>Tokens as unitaries</h3>
+    <p>A trainable linear layer turns each token embedding into circuit angles, $\boldsymbol{\theta}_w = W_E\,\mathbf{w}$, giving a token unitary $U_w = U(\boldsymbol{\theta}_w)$.</p>
 
-    <h3>Quantum Inner Product for Attention</h3>
-    <p>The attention weight between tokens $i$ and $j$ requires computing $\mathbf{q}_i \cdot \mathbf{k}_j / \sqrt{d}$. Quixer uses the <strong>SWAP test</strong> to estimate this inner product:</p>
+    <h3>Mixing: linear combination of unitaries</h3>
     <div class="math-block">
-      $$\Pr[\text{SWAP test}] = \frac{1 + |\langle \phi_i | \psi_j \rangle|^2}{2}$$
+      $$M = \sum_{j=0}^{n-1} b_j\, U_j, \qquad \sum_j |b_j| = 1$$
     </div>
-    <div class="math-label">Eq. (2) — SWAP test for inner product estimation</div>
+    <div class="math-label">Eq. (1) — LCU over a window of $n$ tokens with trainable complex weights $b_j$</div>
 
-    <p>More precisely, Quixer uses the <em>Hadamard test</em> with controlled-SWAP to extract signed inner products:</p>
+    <h3>Nonlinearity: QSVT polynomial</h3>
     <div class="math-block">
-      $$\langle q_i | k_j \rangle = \text{Re}\langle \phi |( H \otimes \text{CSWAP}) |\phi\rangle$$
+      $$|\psi\rangle = U_{\text{FF}}\, P_{\mathbf{c}}(M)\,|0\rangle, \qquad P_{\mathbf{c}}(M) = c_d M^d + \cdots + c_1 M + c_0 I$$
     </div>
-    <div class="math-label">Eq. (3) — Signed inner product via Hadamard test</div>
+    <div class="math-label">Eq. (2) — A trainable degree-$d$ polynomial, then a trainable feed-forward circuit $U_{\text{FF}}$</div>
 
-    <h3>Quixer Architecture</h3>
+    <p>The polynomial is where tokens interact. For $d=2$ it expands to</p>
+    <div class="math-block">
+      $$P_{\mathbf{c}}(M)|0\rangle = c_2\sum_{j,k} b_j b_k\, U_j U_k|0\rangle + c_1\sum_j b_j\, U_j|0\rangle + c_0|0\rangle$$
+    </div>
+    <div class="math-label">Eq. (3) — Pairwise, single-token and bias terms; pairs need not be adjacent</div>
+
     <div class="arch-diagram">
 <pre>
-Input tokens: x₁, x₂, ..., xₙ ∈ ℝᵈ
-         │
-         ▼  [QRAM loading — O(log d) depth]
-    |x₁⟩, |x₂⟩, ..., |xₙ⟩  (quantum states)
-         │
-         ▼  [Quantum Q,K,V projection via PQC(θ)]
-    |q₁⟩, |k₁⟩, |v₁⟩, ...   (projected states)
-         │
-         ▼  [Quantum inner product estimation]
-         │    For all pairs (i,j):
-         │    aᵢⱼ = ⟨qᵢ|kⱼ⟩  via Hadamard test
-         │
-         ▼  [Classical softmax — executed on classical CPU]
-         │    αᵢⱼ = softmax(aᵢⱼ / √d)ⱼ
-         │
-         ▼  [Quantum linear combination of |vⱼ⟩ states]
-         │    |outᵢ⟩ = Σⱼ αᵢⱼ |vⱼ⟩    (quantum superposition)
-         │
-         ▼  [Quantum measurement → classical output]
-    outᵢ ∈ ℝᵈ   (attention-weighted embeddings)
-         │
-         ▼  [Classical FFN + residual]
-    Next layer or output
+tokens w₀ ... wₙ₋₁
+   │
+   ▼  [classical linear layer W_E → angles]
+token unitaries U₀ ... Uₙ₋₁
+   │
+   ▼  [LCU: M = Σ bⱼ Uⱼ]           control register: ⌈log₂ n⌉ qubits
+   │
+   ▼  [QSVT: P_c(M)]               3 ancilla qubits, postselected
+   │
+   ▼  [U_FF]                       data register: q qubits
+   │
+   ▼  [measure several observables → vector o]
+classical feed-forward network f_out(o) → next-token prediction
 </pre>
     </div>
 
-    <h3>Quixer Complexity</h3>
+    <h3>Resources and results</h3>
     <div class="math-block">
-      $$T_{\text{Quixer}} = O\!\left(n^2 \cdot \text{poly}(\log d, 1/\epsilon)\right)$$
+      $$\text{qubits: } O(q + \log_2 n), \qquad \text{gates: } O(d\,n\,g)$$
     </div>
-    <div class="math-label">Eq. (4) — Quixer time complexity ($\epsilon$ = inner product estimation error)</div>
-
-    <p>vs. classical: $O(n^2 d)$. Advantage when $d \gg \text{poly}(\log d)$, i.e. for large embedding dimensions — contingent on efficient QRAM and fault-tolerant hardware.</p>
+    <div class="math-label">Eq. (4) — $g$ is the gate count of one token unitary; the gate bound uses $\log_2 n - 2$ extra ancillas</div>
+    <p>A 6-qubit, cubic-polynomial Quixer, simulated classically, reached a perplexity of <strong>122.0</strong> on Penn Treebank. In the same setup, 128-dimensional baselines scored 127.1 (LSTM), 117.7 (FNet) and 97.0 (Transformer); lower is better.</p>
+    <div class="callout callout-warn"><strong>Postselection:</strong> LCU and QSVT succeed only probabilistically. The mean success probability measured was about 7.6%, and how it scales with system size is open.</div>
   </div>
 
   <div class="content-section" id="hyqut">
-    <h2>3. HyQuT: Hybrid Quantum Transformer</h2>
+    <h2>3. HyQuT: A Circuit Inside a Linear Layer</h2>
     <p>
-      HyQuT (Kong et al., Nov 2025) takes a hybrid approach: integrating VQCs into the Transformer
-      at both 8M and 150M parameter scales. Just 10 qubits with 80 quantum gates replace ~10% of
-      classical parameters in the 150M model while achieving comparable generation quality.
+      HyQuT (Kong et al., Nov 2025) swaps selected linear layers of a Transformer for a hybrid module built around a variational quantum circuit (VQC), and trains it for
+      dialogue-style text generation at two sizes: 8M and 150M parameters.
     </p>
 
-    <h3>Motivation</h3>
+    <h3>Where the circuit goes</h3>
     <div class="callout">
-      Attention weights $\alpha_{ij} = \text{softmax}(Q K^\top / \sqrt{d_k})_{ij}$ are sparse and interpretable — classical computation is efficient.
-      The value projection $V = W_V X$ is the dominant computation in large models and benefits most from quantum expressibility.
+      · <strong>HyQuT-150M:</strong> replaces the <em>query</em> projection $W_q$ in self-attention
+      <br/>· <strong>HyQuT-8M:</strong> replaces the gate projection in the feed-forward block
+      <br/>Everything else, including the attention scores and softmax, stays classical.
     </div>
 
-    <h3>HyQuT Attention</h3>
+    <h3>The hybrid module</h3>
+    <p>A model dimension in the hundreds does not fit on about 10 qubits, so the circuit sits between a classical encoder and decoder. The encoder produces two rotation angles per qubit:</p>
     <div class="math-block">
-      \begin{aligned}
-      Q &= W_Q^{\text{class}} X \quad \text{(classical projection)} \\
-      K &= W_K^{\text{class}} X \quad \text{(classical projection)} \\
-      V &= \text{VQC}(\boldsymbol{\theta}_V, X) \quad \text{(quantum value projection)} \\
-      \text{MHA} &= \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V
-      \end{aligned}
+      $$\mathbf{X}_{\text{compressed}} = \tanh\!\left(\mathbf{X}\,\mathbf{W}_{\text{down}} + \mathbf{b}_{\text{down}}\right) \in \mathbb{R}^{B \times L \times 2n_q}$$
     </div>
-    <div class="math-label">Eq. (5) — HyQuT hybrid attention decomposition</div>
-
-    <h3>VQC for Value Projection</h3>
-    <p>The quantum value projection uses an $\ell$-layer VQC with data re-uploading:</p>
-    <div class="math-block">
-      $$\text{VQC}(\boldsymbol{\theta}, \mathbf{x}) = \langle 0 | U^\dagger(\boldsymbol{\theta}, \mathbf{x})\, O\, U(\boldsymbol{\theta}, \mathbf{x}) | 0 \rangle$$
-    </div>
-    <div class="math-label">Eq. (6) — VQC expectation value as value projection</div>
+    <div class="math-label">Eq. (5) — Compression to $2n_q$ features for $n_q$ qubits (batch $B$, sequence length $L$)</div>
 
     <div class="arch-diagram">
 <pre>
-HyQuT Block:
-
-Input X (N×d)
+Hidden state X  (d_model)
    │
-   ├──[Classical W_Q]──→  Q (N×d_k)  ─┐
-   ├──[Classical W_K]──→  K (N×d_k)  ─┤─→  softmax(QKᵀ/√d_k) → α (N×N)
-   │                                    │                               │
-   └──[Quantum VQC(θ)]──→ V (N×d_v) ←─┘         α · V → Output       │
-            │                                          ↑                │
-            │  VQC internals:                          └────────────────┘
-            │  |0⟩──[Enc(x)]──[VQC layer 1]──...──[VQC layer ℓ]──[Meas]
-            │  Enc(x): angle encoding xᵢ → Ry(xᵢ) rotations
-            │  VQC layer: Ry(θ) + CNOT entangling
-
-Classical FFN
+   ▼  [classical: linear + tanh]      d_model → 2·n_q angles
+   │
+   ▼  [VQC on n_q qubits]             encode → trainable gates → measure
+   │
+   ▼  [classical: expansion layer]    measurements → output dimension
    │
    ▼
-Layer Output
+Output, used where the replaced linear layer's output went
 </pre>
     </div>
-
-    <h3>Data Re-uploading</h3>
-    <p>HyQuT uses data re-uploading to increase effective circuit depth without increasing qubit count:</p>
-    <div class="math-block">
-      $$U(\boldsymbol{\theta}, \mathbf{x}) = \prod_{\ell=1}^{L} W_\ell(\boldsymbol{\theta}_\ell)\, S(\mathbf{x})$$
-    </div>
-    <div class="math-label">Eq. (7) — Data re-uploading: alternating trainable gates $W_\ell$ and encoding $S(\mathbf{x})$</div>
-    <p>This makes the VQC a universal function approximator on its input domain (Pérez-Salinas et al. 2020).</p>
+    <p><strong>Reported result:</strong> 10 qubits and 80 quantum gates replace about 10% of the classical parameters of the 150M model, with comparable convergence and generation quality.</p>
   </div>
 
   <div class="content-section" id="qtha">
-    <h2>4. QTHA: Quantum Token-based Hybrid Attention</h2>
+    <h2>4. QTHA: Quantum Tensor Hybrid Adaptation</h2>
     <p>
-      QTHA (Quantum Token-based Hybrid Attention) computes <em>per-token</em> quantum circuits
-      to parameterise the compatibility function between queries and keys.
+      QTHA (Kong, Li, Chen et al., Mar 2025) is a <strong>fine-tuning</strong> method, not an attention mechanism. It keeps the pre-trained LLM and rebuilds the small LoRA-style
+      update from two parts: a tensor network that cuts parameters and a quantum neural network (QNN) that adds nonlinear features.
     </p>
 
-    <h3>Per-token Quantum Compatibility</h3>
-    <p>For token $i$, the quantum circuit $\mathcal{C}_i$ processes the query $\mathbf{q}_i$ and produces a quantum state encoding its "attention signature":</p>
+    <h3>Tensor part: matrix product operators</h3>
     <div class="math-block">
-      |\psi_i(\mathbf{q}_i)\rangle = U(\boldsymbol{\theta}_{\text{attn}}, \mathbf{q}_i)|0\rangle
+      $$\mathcal{W}_{j_1\cdots j_n,\,i_1\cdots i_n} = \text{Tr}\!\left[\mathbf{w}^{(1)}_{j_1 i_1}\mathbf{w}^{(2)}_{j_2 i_2}\cdots\mathbf{w}^{(n)}_{j_n i_n}\right]$$
     </div>
-    <div class="math-label">Eq. (8) — Per-token quantum state for query representation</div>
+    <div class="math-label">Eq. (6) — A weight matrix factored into small local tensors; the bond dimension sets the capacity</div>
 
-    <p>Attention weight between token $i$ (query) and $j$ (key):</p>
+    <h3>Quantum part</h3>
     <div class="math-block">
-      $$a_{ij} = \langle \psi_i(\mathbf{q}_i) | M_j | \psi_i(\mathbf{q}_i) \rangle$$
+      $$|\phi(x)\rangle = U(\theta)\bigotimes_{i=1}^{q} R_Y(x_i)|0\rangle, \qquad y_i = \langle\phi(x)|Z_i|\phi(x)\rangle$$
     </div>
-    <div class="math-label">Eq. (9) — Quantum inner product compatibility (observable $M_j$ depends on $\mathbf{k}_j$)</div>
+    <div class="math-label">Eq. (7) — Angle encoding, layers of $R_Y$ and controlled-$R_Z$ gates, one Pauli-$Z$ readout per qubit</div>
+    <div class="math-block">
+      $$\tilde{O} = W_q\,O_q + W_c\,O_c$$
+    </div>
+    <div class="math-label">Eq. (8) — Weighted sum of the quantum output $O_q$ and classical output $O_c$ (these weights are not the query projection)</div>
 
-    <h3>QTHA Architecture</h3>
     <div class="arch-diagram">
 <pre>
-For each query token i:
-   qᵢ ∈ ℝᵈ
-      │
-      ▼  [Angle encoding]
-   |0⟩──[Ry(q_i1)]──[Ry(q_i2)]──...──[CNOT layers]──[Ry(θ)]──
-                                                              │
-                                              ┌──────────────┘
-                                              │  Quantum state |ψᵢ⟩
-                                              │
-   For each key token j:                      ▼
-   kⱼ ∈ ℝᵈ ──[encode into observable Mⱼ]──  ⟨ψᵢ|Mⱼ|ψᵢ⟩ = aᵢⱼ
-                                              │
-                                              ▼
-                             aᵢⱼ for all j ──→ softmax ──→ αᵢⱼ
-                                                                │
-                             αᵢⱼ · Vⱼ ─────────────────────→ outputᵢ
+adapter input x
+   │
+   ▼  [MPO_A]            tensor network, few parameters
+   ▼  [MLP_A]            → one value per qubit
+   ├───────────────┐
+   ▼               ▼
+ O_c = same     [QNN]    RY encoding → RY + CRZ layers → ⟨Z⟩ = O_q
+   │               │
+   └──► W_c·O_c + W_q·O_q
+               │
+               ▼  [MLP_B]
+               ▼  [MPO_B]
+adapter output, added to the frozen layer's output
 </pre>
     </div>
+    <p><strong>Reported result:</strong> on 7B models (DeepSeek-R1-Distill-Qwen-7B and Qwen2-7B-Instruct), adapting the query and value projections used 76% fewer trainable parameters than LoRA, with up to 17% lower training loss. Training used circuit simulation; the authors also report running inference on quantum hardware. The test sets are small (30–100 samples).</p>
   </div>
 
   <div class="content-section" id="comparison">
-    <h2>5. Architecture Comparison</h2>
+    <h2>5. Comparison</h2>
     <div style="overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:.85rem">
       <thead>
         <tr style="border-bottom:1px solid var(--border)">
           <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Model</th>
-          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Quantum Components</th>
-          <th style="padding:.6rem 0.8rem;text-align:left;color:var(--muted)">Q Complexity</th>
-          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">NISQ Feasibility</th>
-          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Potential Advantage</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Quantum part</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Task</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Size shown</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">Reported outcome</th>
         </tr>
       </thead>
       <tbody>
-        <tr style="border-bottom:1px solid rgba(36,48,80,.4)">
+        <tr style="border-bottom:1px solid var(--border)">
           <td style="padding:.6rem .8rem"><strong>Quixer</strong></td>
-          <td style="padding:.6rem .8rem">Full Q attention (QRAM + inner product)</td>
-          <td style="padding:.6rem .8rem;color:var(--green)">$O(n^2 \log d)$</td>
-          <td style="padding:.6rem .8rem;color:var(--red)">Needs QRAM — not yet NISQ</td>
-          <td style="padding:.6rem .8rem">Exponential in $d$</td>
+          <td style="padding:.6rem .8rem">Token mixing (LCU + QSVT)</td>
+          <td style="padding:.6rem .8rem">Next-word prediction, Penn Treebank</td>
+          <td style="padding:.6rem .8rem">6 data qubits, cubic polynomial</td>
+          <td style="padding:.6rem .8rem">Better than LSTM, close to FNet, behind the Transformer</td>
         </tr>
-        <tr style="border-bottom:1px solid rgba(36,48,80,.4)">
+        <tr style="border-bottom:1px solid var(--border)">
           <td style="padding:.6rem .8rem"><strong>HyQuT</strong></td>
-          <td style="padding:.6rem .8rem">Quantum V; Classical Q, K</td>
-          <td style="padding:.6rem .8rem;color:var(--amber)">$O(n \cdot \text{VQC cost})$</td>
-          <td style="padding:.6rem .8rem;color:var(--green)">NISQ compatible</td>
-          <td style="padding:.6rem .8rem">Expressibility of V</td>
-        </tr>
-        <tr style="border-bottom:1px solid rgba(36,48,80,.4)">
-          <td style="padding:.6rem .8rem"><strong>QTHA</strong></td>
-          <td style="padding:.6rem .8rem">Per-token Q compatibility</td>
-          <td style="padding:.6rem .8rem;color:var(--amber)">$O(n \cdot \text{VQC cost})$</td>
-          <td style="padding:.6rem .8rem;color:var(--green)">NISQ compatible</td>
-          <td style="padding:.6rem .8rem">Attention pattern richness</td>
+          <td style="padding:.6rem .8rem">Query projection (150M) or feed-forward gate (8M)</td>
+          <td style="padding:.6rem .8rem">Pre-training and dialogue in Chinese</td>
+          <td style="padding:.6rem .8rem">10 qubits, 80 gates</td>
+          <td style="padding:.6rem .8rem">About 10% of parameters replaced, comparable quality</td>
         </tr>
         <tr>
-          <td style="padding:.6rem .8rem"><strong>QViT</strong></td>
-          <td style="padding:.6rem .8rem">Quantum Q, K, V projections (orthogonal)</td>
-          <td style="padding:.6rem .8rem;color:var(--amber)">$O(n^2 \log d)$ circuit</td>
-          <td style="padding:.6rem .8rem;color:var(--green)">NISQ compatible</td>
-          <td style="padding:.6rem .8rem">$O(n)$ parameters</td>
+          <td style="padding:.6rem .8rem"><strong>QTHA</strong></td>
+          <td style="padding:.6rem .8rem">Part of the fine-tuning adapter</td>
+          <td style="padding:.6rem .8rem">Fine-tuning for counselling and maths</td>
+          <td style="padding:.6rem .8rem">7B classical base models</td>
+          <td style="padding:.6rem .8rem">76% fewer trainable parameters than LoRA</td>
         </tr>
       </tbody>
     </table>
     </div>
+    <p style="margin-top:1rem">For quantum attention on images, see <a href="qvit-cherrat-2024.html">Quantum Vision Transformers</a>.</p>
   </div>
 
   <div class="content-section" id="bottlenecks">
-    <h2>6. NISQ Bottlenecks &amp; Outlook</h2>
-    <div class="callout callout-warn"><strong>QRAM bottleneck (Quixer):</strong> Efficient QRAM with $O(\log N)$ depth and $O(N)$ qubits is hardware-unproven at scale. Without QRAM, amplitude loading is $O(N)$ depth — eliminating the speedup.</div>
-    <div class="callout callout-warn"><strong>Barren plateaus:</strong> Generic VQC ansätze in HyQuT and QTHA suffer from BP for large qubit counts. Mitigate via ADAPT-VQE-style structured ansätze or Quantum-PEFT.</div>
-    <div class="callout callout-warn"><strong>Measurement overhead:</strong> Extracting all attention weights requires $O(n^2)$ measurement shots — polynomial but large for current hardware shot budgets.</div>
-    <div class="callout callout-warn"><strong>Classical simulation:</strong> Small-scale experiments (up to ~20 qubits) are classically simulable. True quantum advantage only visible at $n \gtrsim 50$ qubits with fault-tolerant gates.</div>
-
+    <h2>6. Limits &amp; Outlook</h2>
+    <div class="callout callout-warn"><strong>No quantum speedup shown:</strong> circuits this small can be simulated classically, and Quixer and QTHA were trained that way. The results show feasibility and parameter savings, not computational advantage.</div>
+    <div class="callout callout-warn"><strong>Training on hardware:</strong> as the Quixer authors note, known ways to get gradients on a quantum computer take time that grows with the number of parameters, which is prohibitive at LLM scale.</div>
+    <div class="callout callout-warn"><strong>Barren plateaus:</strong> highly expressive circuits lose their gradients as qubits are added, while most circuits known to avoid this are believed to be classically simulable. See <a href="barren-plateaus-dla.html">Barren Plateaus &amp; DLA</a>.</div>
     <div class="highlight-box">
-      <strong>Near-term outlook:</strong> HyQuT and QTHA are the most NISQ-ready — they use small VQCs for value projection and attention compatibility respectively, and can run on 10–20 qubit hardware with acceptable circuit depth. Quixer is a long-term target requiring fault-tolerant QRAM hardware.
+      <strong>Near-term outlook:</strong> HyQuT and QTHA use shallow circuits on few qubits, which suits near-term devices. Quixer's controlled unitaries, QSVT and postselection are better matched to future fault-tolerant machines.
     </div>
   </div>
 
@@ -368,4 +318,11 @@ For each query token i:
   </div>
 </div>
 
-<foot
+<footer>
+  <div class="container">
+    <p><a href="../index.html">← Back to Quantum AI Hub</a> · By <a href="https://rupeshmediboyina.dev/" rel="author">Rupesh Mediboyina</a> · Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

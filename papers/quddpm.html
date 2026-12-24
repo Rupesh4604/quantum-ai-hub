@@ -4,13 +4,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>QuDDPM · MSQuDDPM — Quantum Diffusion | Quantum AI Hub</title>
-  <meta name="description" content="Quantum diffusion models: QuDDPM and MSQuDDPM — quantum score networks and decoherence as a noise schedule, with full forward/reverse process math."/>
+  <meta name="description" content="Quantum diffusion models explained: how QuDDPM uses scrambling circuits and measurement, and how MSQuDDPM extends it to mixed states with depolarizing noise."/>
   <meta name="author" content="Rupesh Kumar Yadav Mediboyina"/>
   <link rel="canonical" href="https://quantum.rupeshmediboyina.dev/papers/quddpm.html"/>
   <meta property="og:type" content="article"/>
   <meta property="og:site_name" content="Quantum AI Hub"/>
   <meta property="og:title" content="QuDDPM · MSQuDDPM — Quantum Diffusion | Quantum AI Hub"/>
-  <meta property="og:description" content="Quantum diffusion models: QuDDPM and MSQuDDPM — quantum score networks and decoherence as a noise schedule, with full forward/reverse process math."/>
+  <meta property="og:description" content="Quantum diffusion models explained: how QuDDPM uses scrambling circuits and measurement, and how MSQuDDPM extends it to mixed states with depolarizing noise."/>
   <meta property="og:url" content="https://quantum.rupeshmediboyina.dev/papers/quddpm.html"/>
   <meta name="twitter:card" content="summary"/>
 
@@ -83,10 +83,10 @@
       <span class="tag tag-hybrid">Hybrid Q-C</span>
     </div>
     <h1 class="paper-page-title">QuDDPM &amp; MSQuDDPM: Quantum Denoising Diffusion</h1>
-    <div class="paper-page-authors">Cacioppo, Bordoni et al. (QuDDPM, 2023); Various (MSQuDDPM, 2024)</div>
+    <div class="paper-page-authors">Zhang, Xu, Chen, Zhuang (QuDDPM, 2023); Kwun, Zhang, Zhuang (MSQuDDPM, 2024)</div>
     <div class="paper-page-venue">
-      QuDDPM: <a href="https://arxiv.org/abs/2310.05866" target="_blank" style="color:var(--cyan)">arXiv:2310.05866</a> ·
-      MSQuDDPM: <a href="https://arxiv.org/abs/2411.17608" target="_blank" style="color:var(--cyan)">arXiv:2411.17608</a>
+      QuDDPM: <a href="https://arxiv.org/abs/2310.05866" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2310.05866</a> (PRL 132, 100602) ·
+      MSQuDDPM: <a href="https://arxiv.org/abs/2411.17608" target="_blank" rel="noopener" style="color:var(--cyan)">arXiv:2411.17608</a>
     </div>
   </div>
 
@@ -94,221 +94,141 @@
     <h4>Contents</h4>
     <ol>
       <li><a href="#classical-ddpm">Classical DDPM Background</a></li>
-      <li><a href="#quantum-forward">Quantum Forward Process</a></li>
-      <li><a href="#quantum-reverse">Quantum Reverse Process (Score Network)</a></li>
-      <li><a href="#elbo">Training Objective: ELBO</a></li>
-      <li><a href="#architecture">Architecture Diagram</a></li>
-      <li><a href="#msquddpm">MSQuDDPM: Multi-Scale Extension</a></li>
-      <li><a href="#hardware">Hardware Considerations</a></li>
+      <li><a href="#quantum-forward">QuDDPM Forward Process: Scrambling</a></li>
+      <li><a href="#quantum-reverse">QuDDPM Backward Process: Measurement</a></li>
+      <li><a href="#training">Training Objective</a></li>
+      <li><a href="#cost">Gate Cost and Error</a></li>
+      <li><a href="#msquddpm">MSQuDDPM: Mixed-State Extension</a></li>
+      <li><a href="#comparison">Comparison and Limits</a></li>
     </ol>
   </div>
 
   <div class="content-section" id="classical-ddpm">
     <h2>1. Classical DDPM Background</h2>
-    <p>Denoising Diffusion Probabilistic Models (Ho et al. 2020) learn to generate data by reversing a fixed Markov chain that gradually adds Gaussian noise to data.</p>
-
-    <h3>Forward Process</h3>
+    <p>Denoising Diffusion Probabilistic Models (Ho et al. 2020) learn to generate data by reversing a fixed Markov chain that gradually adds Gaussian noise.</p>
     <div class="math-block">
       $$q(\mathbf{x}_t | \mathbf{x}_{t-1}) = \mathcal{N}\!\left(\mathbf{x}_t;\, \sqrt{1-\beta_t}\,\mathbf{x}_{t-1},\, \beta_t \mathbf{I}\right)$$
     </div>
-    <div class="math-label">Eq. (1) — Forward process: Gaussian noise addition at step $t$</div>
-
-    <p>Using the reparameterisation $\bar{\alpha}_t = \prod_{s=1}^{t}(1-\beta_s)$, sampling at any step $t$ directly:</p>
-    <div class="math-block">
-      $$q(\mathbf{x}_t | \mathbf{x}_0) = \mathcal{N}\!\left(\mathbf{x}_t;\, \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0,\, (1-\bar{\alpha}_t)\mathbf{I}\right)$$
-    </div>
-    <div class="math-label">Eq. (2) — Marginal forward distribution (closed form)</div>
-
-    <h3>Reverse Process</h3>
+    <div class="math-label">Eq. (1) — Forward process: Gaussian noise added at step $t$</div>
     <div class="math-block">
       $$p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t) = \mathcal{N}\!\left(\mathbf{x}_{t-1};\, \mu_\theta(\mathbf{x}_t, t),\, \sigma_t^2 \mathbf{I}\right)$$
     </div>
-    <div class="math-label">Eq. (3) — Reverse process parameterised by neural network $\mu_\theta$</div>
+    <div class="math-label">Eq. (2) — Reverse process with a learned mean $\mu_\theta$</div>
+    <div class="callout">
+      <strong>What changes in the quantum case:</strong> the data are quantum states, and the goal is to sample new individual states from an unknown ensemble $\mathcal{E}_0$, given only example states. Neither model is a classical DDPM with its U-Net swapped for a circuit. Noise, denoising and loss are all defined on ensembles of states.
+    </div>
   </div>
 
   <div class="content-section" id="quantum-forward">
-    <h2>2. Quantum Forward Process</h2>
-    <p>
-      QuDDPM replaces the classical Gaussian noise addition with a <em>quantum channel</em>.
-      The natural quantum analogue of Gaussian noise is the <strong>depolarising channel</strong>:
-    </p>
+    <h2>2. QuDDPM Forward Process: Scrambling</h2>
+    <p>Each pure sample state $|\psi_i^{(0)}\rangle$ is driven toward noise by its own sequence of random unitaries, a <strong>quantum scrambling circuit</strong>:</p>
     <div class="math-block">
-      $$\mathcal{E}_t(\rho) = (1-p_t)\rho + p_t \cdot \frac{\mathbf{I}}{2^n}$$
+      $$|\psi_i^{(k)}\rangle = \prod_{\ell=1}^{k} U_\ell^{(i)}\,|\psi_i^{(0)}\rangle, \qquad \mathcal{S}_k = \{|\psi_i^{(k)}\rangle\}_i$$
     </div>
-    <div class="math-label">Eq. (4) — Depolarising channel: mixes state $\rho$ toward maximally mixed state $\mathbf{I}/2^n$</div>
-
-    <p>For the full $T$-step forward process:</p>
-    <div class="math-block">
-      $$\rho_t = \bar{p}_t \cdot \rho_0 + (1-\bar{p}_t) \cdot \frac{\mathbf{I}}{2^n}$$
-    </div>
-    <div class="math-label">Eq. (5) — Marginal quantum forward process; $\bar{p}_t = \prod_{s=1}^t(1-p_s)$</div>
-
-    <p>At $t=T$, $\bar{p}_T \approx 0$, so $\rho_T \approx \mathbf{I}/2^n$ — the maximally mixed (quantum "noise") state.</p>
-
-    <div class="callout">
-      <strong>Key insight:</strong> Decoherence is quantum hardware's natural noise process. QuDDPM proposes that the quantum device's <em>inherent decoherence</em> implements the forward process for free — no explicit noise injection needed.
-    </div>
+    <div class="math-label">Eq. (3) — Forward diffusion after $k$ of $T$ steps</div>
+    <p>Every state stays pure. What becomes random is the <em>ensemble</em>: by step $T$ it approaches a uniform (Haar-like) spread of pure states. The intermediate ensembles $\mathcal{S}_1,\ldots,\mathcal{S}_T$ interpolate smoothly between data and noise, and that interpolation is what training uses.</p>
   </div>
 
   <div class="content-section" id="quantum-reverse">
-    <h2>3. Quantum Reverse Process (Score Network)</h2>
-    <p>The classical score network (U-Net) $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$ is replaced by a <strong>parameterised quantum circuit (PQC)</strong> that takes the noisy quantum state $\rho_t$ and outputs a denoising direction.</p>
-
-    <h3>Quantum Score Network</h3>
-    <div class="math-block">
-      $$\hat{\boldsymbol{\epsilon}}_{\boldsymbol{\theta}}(\rho_t, t) = \left\langle O_j \right\rangle_{\rho_t^{\prime}} = \text{Tr}\!\left[O_j\, U_t(\boldsymbol{\theta})\,\rho_t\, U_t^\dagger(\boldsymbol{\theta})\right]_{j=1}^{d}$$
-    </div>
-    <div class="math-label">Eq. (6) — Quantum score: expectation values of observables $O_j$ on processed state</div>
-
-    <p>The reverse step denoises using the predicted noise:</p>
-    <div class="math-block">
-      $$\mathbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\!\left(\mathbf{x}_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}}\,\hat{\boldsymbol{\epsilon}}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)\right) + \sigma_t \mathbf{z}$$
-    </div>
-    <div class="math-label">Eq. (7) — DDPM reverse sampling step ($\mathbf{z} \sim \mathcal{N}(0,\mathbf{I})$)</div>
-
-    <h3>Parameterised Quantum Circuit for Denoising</h3>
+    <h2>3. QuDDPM Backward Process: Measurement</h2>
+    <p>Each denoising step appends $n_A$ ancilla qubits in $|0\rangle$, applies a trained parameterised circuit $\tilde{U}_k$ to system and ancilla together, then measures the ancilla. The map must contract a spread-out ensemble onto a structured one, which a unitary alone cannot do; the projective measurement supplies this while keeping the system state pure.</p>
     <div class="arch-diagram">
 <pre>
-Input: noisy state ρ_t (quantum or classically encoded)
-       │
-       ▼  [Time embedding: t → angle shift]
- Encode timestep t into rotation angles: φ(t) ∈ ℝᵐ
-       │
-       ▼  [Data encoding layer]
- |0⟩──[Ry(x_t1)]──[Ry(x_t2)]──...──[Ry(x_tn)]
-       │
-       ▼  [L variational layers (data re-uploading)]
- ─────[Ry(θ₁+φ(t))]──[CNOT]──[Ry(θ₂+φ(t))]──[CNOT]──...
-                         │
-       (entangling + parameterised rotations, t-conditioned)
-                         │
-       ▼  [Measurement: expectation values of Pauli operators]
- ε̂ = (⟨Z₁⟩, ⟨Z₂⟩, ..., ⟨Zₙ⟩, ⟨Z₁Z₂⟩, ...)  ∈ ℝᵈ
-       │
-       ▼  [Classical post-processing: reverse step formula]
- x_{t-1} = (x_t - coeff × ε̂) / √α_t  +  σ_t z
+FORWARD (random, not trained)
+  data |ψ⁽⁰⁾⟩ ──[U₁]──[U₂]── ... ──[U_T]──→ random pure state |ψ⁽ᵀ⁾⟩
+
+BACKWARD (trained)
+  noise |ψ̃⁽ᵀ⁾⟩ ──┐                 ┌── |ψ̃⁽ᵀ⁻¹⁾⟩ ──┐                    ┌── ...
+                  ├──[ Ũ_T (θ_T) ]──┤               ├──[ Ũ_T₋₁ (θ_T₋₁) ]─┤
+  ancilla |0⟩ ────┘                 └── measure     │                    └── measure
+                                     fresh |0⟩ ─────┘
+
+  repeat T times  →  generated state |ψ̃⁽⁰⁾⟩
 </pre>
+    </div>
+    <p>In the paper's experiments the forward steps use a fast-scrambling circuit (single-qubit rotations between all-to-all $ZZ$ layers), and the backward steps use a hardware-efficient ansatz ($X$ and $Y$ rotations between nearest-neighbour controlled-$Z$ layers).</p>
+  </div>
+
+  <div class="content-section" id="training">
+    <h2>4. Training Objective</h2>
+    <p>Classical DDPM trains on an evidence lower bound that Gaussian noise makes tractable. The authors do not expect such a simplification here, so QuDDPM directly minimises a distance between the generated ensemble and the forward ensemble at the same step.</p>
+    <div class="math-block">
+      $$\overline{F}(\mathcal{E}_1,\mathcal{E}_2) = \mathbb{E}_{|\phi\rangle\sim\mathcal{E}_1,\,|\psi\rangle\sim\mathcal{E}_2}\!\left[\,|\langle\phi|\psi\rangle|^2\,\right]$$
+    </div>
+    <div class="math-label">Eq. (4) — Mean fidelity between two ensembles, estimated with swap tests</div>
+    <div class="math-block">
+      $$\mathcal{D}_{\text{MMD}}(\mathcal{E}_1,\mathcal{E}_2) = \overline{F}(\mathcal{E}_1,\mathcal{E}_1) + \overline{F}(\mathcal{E}_2,\mathcal{E}_2) - 2\,\overline{F}(\mathcal{E}_1,\mathcal{E}_2)$$
+    </div>
+    <div class="math-label">Eq. (5) — Maximum mean discrepancy with fidelity as the kernel</div>
+    <p>MMD with this kernel cannot separate every pair of distributions, so a <strong>Wasserstein distance</strong> is used where the target has non-trivial structure, such as states arranged on a ring.</p>
+    <div class="callout">
+      <strong>Why it trains:</strong> the $T$ steps are trained one at a time, starting from the noise end. For $n$ qubits, about $n/\log n$ steps leave each trained circuit only about $\log n$ layers deep. With a local loss, that shallow depth is what avoids <a href="barren-plateaus-dla.html">barren plateaus</a>, while the full stack stays deep enough to be expressive.
     </div>
   </div>
 
-  <div class="content-section" id="elbo">
-    <h2>4. Training Objective: Quantum ELBO</h2>
-    <p>The classical DDPM training simplifies the ELBO to a denoising score matching objective:</p>
+  <div class="content-section" id="cost">
+    <h2>5. Gate Cost and Error</h2>
+    <p>For qubits in a line with nearest-neighbour gates, the forward and backward circuits each need $O(n^2)$ gates, with at most $2n$ ancillas. The total error splits into three parts:</p>
     <div class="math-block">
-      $$\mathcal{L}_{\text{simple}} = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\epsilon}}\!\left[\left\|\boldsymbol{\epsilon} - \hat{\boldsymbol{\epsilon}}_{\boldsymbol{\theta}}(\mathbf{x}_t, t)\right\|^2\right]$$
+      $$E \simeq E_{\text{diff}} + E_{\mathcal{M}} + E_{\text{gen}}, \qquad E_{\text{diff}} \sim \mathcal{O}(e^{-T}), \quad E_{\mathcal{M}} \sim \mathcal{O}\!\left(\tfrac{1}{N\sqrt{m}}\right), \quad E_{\text{gen}} \sim \mathcal{O}\!\left(\tfrac{1}{TN}\right)$$
     </div>
-    <div class="math-label">Eq. (8) — Simple denoising objective (Ho et al. 2020)</div>
-
-    <p>For the quantum version, gradients are computed via the parameter-shift rule:</p>
-    <div class="math-block">
-      $$\frac{\partial \mathcal{L}}{\partial \theta_k} = \frac{1}{2}\!\left[\mathcal{L}\!\left(\theta_k + \frac{\pi}{2}\right) - \mathcal{L}\!\left(\theta_k - \frac{\pi}{2}\right)\right]$$
-    </div>
-    <div class="math-label">Eq. (9) — Quantum parameter-shift rule for gradient computation</div>
-
-    <div class="callout callout-warn">
-      <strong>Training challenge:</strong> Each gradient evaluation requires $2K$ circuit executions (where $K$ = number of parameters). For a batch of $B$ samples and $T$ timesteps, total shots per update: $O(B \cdot T \cdot K / \epsilon^2)$ — shot-intensive on current hardware.
-    </div>
-  </div>
-
-  <div class="content-section" id="architecture">
-    <h2>5. Full QuDDPM Architecture</h2>
-    <div class="arch-diagram">
-<pre>
-TRAINING                          GENERATION
-════════                          ══════════
-
-Real data x₀                     Sample xᵀ ~ N(0, I)
-     │                                 │
-     │ Forward process (fixed)         │ Reverse process (learned)
-     │                                 │
-     ▼                                 ▼
-  t ~ Uniform[1,T]             For t = T, T-1, ..., 1:
-     │                           │
-     ▼                           ▼
-  ε ~ N(0, I)               [Quantum Score Network]
-     │                       VQC(θ, x_t, t) → ε̂_θ(x_t, t)
-     ▼                           │
-  x_t = √ᾱ_t x₀ + √(1-ᾱ_t)ε   ▼
-     │                      x_{t-1} = (x_t - coeff·ε̂)/√α_t + σ_t·z
-     │                           │
-     ▼                           ▼
-  ε̂ = VQC(θ, x_t, t)       x₀ ≈ x_0  (generated sample)
-     │
-     ▼
-  Loss: ||ε - ε̂||²
-     │
-     ▼
-  Update θ via parameter-shift
-     gradient + Adam/SPSA
-
-┌─────────────────────────────────────────────────────────────────────┐
-│  VQC ARCHITECTURE (Score Network)                                    │
-│                                                                      │
-│  n qubits: ─[Enc(x_t)]─┬──[L₁(θ,t)]──[Ent]──[L₂(θ,t)]──[Meas]─   │
-│                         │                                            │
-│  Time conditioning:  φ(t) = [sin(t/T), cos(t/T), sin(2t/T), ...]   │
-│  Rotation: Rᵧ(θₖ + φ(t)ₖ) — learnable + time-shifted               │
-│  Entangling: linear CNOT chain or all-to-all (hardware dependent)   │
-│  Output: ⟨Zⱼ⟩ for j=1..n → score vector ε̂ ∈ ℝⁿ                   │
-└─────────────────────────────────────────────────────────────────────┘
-</pre>
-    </div>
+    <div class="math-label">Eq. (6) — Diffusion, measurement and generalisation error for $N$ samples and $m$ measurement repetitions</div>
+    <p>The generalisation scaling is numerical evidence from a 4-qubit task; the paper leaves a proof open. Demonstrations cover correlated gate noise on 2 qubits, ferromagnetic ground states of the transverse-field Ising model on 4 qubits, and a ring of single-qubit states.</p>
   </div>
 
   <div class="content-section" id="msquddpm">
-    <h2>6. MSQuDDPM: Multi-Scale Extension</h2>
-    <p>
-      MSQuDDPM extends QuDDPM with a multi-resolution diffusion process, addressing the challenge that
-      small qubit counts limit the dimensionality of the generated signal.
-    </p>
+    <h2>6. MSQuDDPM: Mixed-State Extension</h2>
+    <p>QuDDPM needs many high-fidelity scrambling unitaries, which is hard on near-term devices, and it was only implemented for pure states. MSQuDDPM (<em>Mixed-State</em> QuDDPM) replaces the scrambling with <strong>depolarising noise channels</strong> and handles both pure and mixed states.</p>
 
-    <h3>Multi-Scale Decomposition</h3>
+    <h3>Forward: depolarising channels</h3>
     <div class="math-block">
-      $$\mathbf{x} = \sum_{s=1}^{S} \mathbf{x}^{(s)}, \quad \mathbf{x}^{(s)} = \mathcal{P}_s(\mathbf{x})$$
+      $$\rho_{t+1} = (1-q_{t+1})\,\rho_t + q_{t+1}\,\frac{I}{d}$$
     </div>
-    <div class="math-label">Eq. (10) — Multi-scale decomposition into $S$ resolution levels via projection $\mathcal{P}_s$</div>
-
-    <p>Each scale $s$ gets its own VQC diffusion model:</p>
+    <div class="math-label">Eq. (7) — One forward step toward the maximally mixed state $I/d$</div>
+    <p>With several qubits, ordinary schedules reach the maximally mixed state too quickly, leaving early backward steps little to learn. The proposed <strong>cosine-exponent schedule</strong> slows this down:</p>
     <div class="math-block">
-      $$\hat{\boldsymbol{\epsilon}}_{\boldsymbol{\theta}}^{(s)}(\mathbf{x}_t^{(s)}, t)$$
+      $$q_t = \left(1 - \frac{\bar{\alpha}_t}{\bar{\alpha}_{t-1}}\right)^{k}$$
     </div>
-    <div class="math-label">Eq. (11) — Per-scale quantum score network</div>
+    <div class="math-label">Eq. (8) — $\bar{\alpha}_t$ follows a cosine schedule; $k=1$ is plain cosine, $k=2$ is "cosine square"</div>
 
-    <div class="arch-diagram">
-<pre>
-MSQuDDPM Hierarchy:
+    <h3>Backward: circuits and measurement</h3>
+    <p>Generation starts from maximally mixed states and runs trained circuits with ancilla measurement, as in QuDDPM. Replacing one ancilla qubit with a <strong>Haar-random state</strong> adds randomness and is studied as a way to improve generation.</p>
 
-Scale 1 (coarse, few qubits):
-  x⁽¹⁾ = Proj₁(x)  →  VQC₁(θ₁)  →  ε̂⁽¹⁾
-         ↕ condition
-Scale 2 (medium):
-  x⁽²⁾ = Proj₂(x)  →  VQC₂(θ₂, x⁽¹⁾)  →  ε̂⁽²⁾
-         ↕ condition
-Scale 3 (fine):
-  x⁽³⁾ = Proj₃(x)  →  VQC₃(θ₃, x⁽¹⁾, x⁽²⁾)  →  ε̂⁽³⁾
+    <h3>Loss: superfidelity</h3>
+    <p>Fidelity between mixed states may require full tomography. MSQuDDPM uses superfidelity, an upper bound that needs fewer copies of each state:</p>
+    <div class="math-block">
+      $$G(\rho,\sigma) = \text{Tr}(\rho\sigma) + \sqrt{\left[1-\text{Tr}(\rho^2)\right]\left[1-\text{Tr}(\sigma^2)\right]}$$
+    </div>
+    <div class="math-label">Eq. (9) — Superfidelity, used inside the MMD and Wasserstein losses</div>
 
-Generation: sample coarse scale first, condition finer scales
-on coarse outputs → coarse-to-fine generation.
-</pre>
+    <div class="highlight-box" style="margin-top:1rem">
+      <strong>The schedule matters:</strong> on the 4-qubit many-body task the data have an average $X$ magnetisation of about 0.95. Generated states reach 0.94 with the cosine-square schedule, 0.68 with cosine and 0.43 with linear.
     </div>
   </div>
 
-  <div class="content-section" id="hardware">
-    <h2>7. Hardware Considerations</h2>
-    <div class="grid-2">
-      <div class="card" style="border-left:3px solid var(--green)">
-        <h4 style="color:var(--green);margin-bottom:.5rem">✓ Advantages</h4>
-        <p style="font-size:.85rem;color:var(--muted)">Decoherence = free forward process on quantum hardware. Shot-efficient for low-dimensional data. VQC is shallow (compatible with NISQ).</p>
-      </div>
-      <div class="card" style="border-left:3px solid var(--red)">
-        <h4 style="color:var(--red);margin-bottom:.5rem">✗ Challenges</h4>
-        <p style="font-size:.85rem;color:var(--muted)">Limited qubit count restricts data dimensionality. $O(2K)$ shots per gradient step is expensive. Readout noise adds variance to score estimate.</p>
-      </div>
+  <div class="content-section" id="comparison">
+    <h2>7. Comparison and Limits</h2>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)"></th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">QuDDPM</th>
+          <th style="padding:.6rem .8rem;text-align:left;color:var(--muted)">MSQuDDPM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Forward noise</strong></td><td style="padding:.6rem .8rem">Random scrambling unitaries</td><td style="padding:.6rem .8rem">Depolarising channels</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Noise end point</strong></td><td style="padding:.6rem .8rem">Random pure states</td><td style="padding:.6rem .8rem">Maximally mixed state</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>States handled</strong></td><td style="padding:.6rem .8rem">Pure</td><td style="padding:.6rem .8rem">Pure and mixed</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Denoising step</strong></td><td style="padding:.6rem .8rem">Circuit + ancilla measurement</td><td style="padding:.6rem .8rem">Same, optional Haar-random ancilla</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.6rem .8rem"><strong>Similarity in the loss</strong></td><td style="padding:.6rem .8rem">Fidelity</td><td style="padding:.6rem .8rem">Superfidelity</td></tr>
+        <tr><td style="padding:.6rem .8rem"><strong>Largest task shown</strong></td><td style="padding:.6rem .8rem">4 qubits</td><td style="padding:.6rem .8rem">4 qubits (main tasks)</td></tr>
+      </tbody>
+    </table>
     </div>
-
-    <div class="highlight-box" style="margin-top:1rem">
-      <strong>Near-term target:</strong> QuDDPM demonstrated on low-dimensional scientific data (particle physics, financial time series) where $n \leq 12$ qubits suffice. Extension to high-dimensional image generation requires fault-tolerant hardware and QRAM.
-    </div>
+    <div class="callout callout-warn" style="margin-top:1rem"><strong>Scale:</strong> both papers report small simulated tasks. Neither targets classical data such as natural images.</div>
+    <div class="callout callout-warn"><strong>Sampling cost:</strong> the losses compare every pair of states across two ensembles, and each comparison needs repeated measurements.</div>
   </div>
 
   <div class="divider"></div>
@@ -318,12 +238,12 @@ on coarse outputs → coarse-to-fine generation.
       <a class="card" href="qvit-cherrat-2024.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
         <div class="paper-meta"><span class="tag tag-vision">Vision</span></div>
         <div style="font-weight:600;margin-top:.4rem">QViT — Quantum Vision Transformers</div>
-        <div style="font-size:.82rem;color:var(--muted)">Quantum generative meets quantum discriminative</div>
+        <div style="font-size:.82rem;color:var(--muted)">Quantum layers for image classification</div>
       </a>
       <a class="card" href="barren-plateaus-dla.html" style="display:block;text-decoration:none;padding:1rem;color:inherit">
         <div class="paper-meta"><span class="tag tag-theory">Theory</span></div>
         <div style="font-weight:600;margin-top:.4rem">Barren Plateaus &amp; DLA</div>
-        <div style="font-size:.82rem;color:var(--muted)">Why training the VQC score network is hard</div>
+        <div style="font-size:.82rem;color:var(--muted)">Why QuDDPM keeps each trained circuit shallow</div>
       </a>
     </div>
   </div>
@@ -331,4 +251,9 @@ on coarse outputs → coarse-to-fine generation.
 
 <footer>
   <div class="container">
-    <
+    <p><a href="../index.html">← Back to Quantum AI Hub</a> · By <a href="https://rupeshmediboyina.dev/" rel="author">Rupesh Mediboyina</a> · Last updated December 2026</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

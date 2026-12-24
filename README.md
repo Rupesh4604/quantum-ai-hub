@@ -31,8 +31,8 @@ Six papers get dedicated pages with full mathematical derivations, ASCII archite
 
 - [**Quantum Vision Transformers**](https://quantum.rupeshmediboyina.dev/papers/qvit-cherrat-2024.html) — RBS-gate orthogonal layers replacing classical linear layers (Cherrat et al. 2024)
 - [**Barren Plateaus via Dynamical Lie Algebras**](https://quantum.rupeshmediboyina.dev/papers/barren-plateaus-dla.html) — why generic circuits become untrainable (Ragone/Larocca 2024; Cerezo 2025)
-- [**Hybrid Quantum Transformers**](https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html) — Quixer, HyQuT, QTHA: three routes to quantum attention
-- [**Quantum Diffusion Models**](https://quantum.rupeshmediboyina.dev/papers/quddpm.html) — QuDDPM and MSQuDDPM: decoherence as a noise schedule
+- [**Hybrid Quantum Transformers**](https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html) — Quixer, HyQuT, QTHA: three ways to use circuits in language models
+- [**Quantum Diffusion Models**](https://quantum.rupeshmediboyina.dev/papers/quddpm.html) — QuDDPM and MSQuDDPM: diffusion models that generate quantum states
 - [**HHL & QSVT**](https://quantum.rupeshmediboyina.dev/papers/hhl-qsvt.html) — quantum linear algebra from 2009 to the unifying framework
 - [**DisCoCat & lambeq**](https://quantum.rupeshmediboyina.dev/papers/discocat-lambeq.html) — compositional quantum NLP: grammar → string diagram → circuit
 
@@ -62,6 +62,6 @@ Equations render in-browser via **MathJax 3**; search is client-side (`/` or `Ct
 
 ---
 
-**Maintained by Rupesh Kumar Yadav M** · IIT Bombay · [24m0319@iitb.ac.in](mailto:24m0319@iitb.ac.in) · [rupesh32003@gmail.com](mailto:rupesh32003@gmail.com)
+**Maintained by [Rupesh Kumar Yadav M](https://rupeshmediboyina.dev/)** · IIT Bombay · [24m0319@iitb.ac.in](mailto:24m0319@iitb.ac.in) · [rupesh32003@gmail.com](mailto:rupesh32003@gmail.com)
 
-*Papers linked to arXiv / official sources. For research tracking only. Last updated May 2026.*
+*Papers linked to arXiv / official sources. For research tracking only. Last updated December 2026.*

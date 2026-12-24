@@ -2,38 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/qvit-cherrat-2024.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/barren-plateaus-dla.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/hybrid-transformers.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/quddpm.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/hhl-qsvt.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://quantum.rupeshmediboyina.dev/papers/discocat-lambeq.html</loc>
-    <lastmod>2026-05-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

@@ -615,6 +615,14 @@ footer {
   .hero-stats { gap: 1.5rem; }
   .nav-links { display: none; }
   .nav-search input { width: 100px; }
+  /* Two rows: logo + search, then a side-scrolling strip of paper links */
+  .nav-inner { flex-wrap: wrap; height: auto; }
+  .nav-logo { height: 48px; border-right: 0; }
+  .nav-sections { display: none; }
+  .nav-search { margin-left: auto; }
+  .nav-papers { order: 3; flex: 0 0 100%; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-papers::-webkit-scrollbar { display: none; }
+  .nav-papers a, .nav-papers .nav-sep { height: 40px; line-height: 40px; flex-shrink: 0; }
 }
 
 /* ---- Animations ---- */
